@@ -1,0 +1,30 @@
+{
+  "licence": "SIL Open Font License 1.1; original files retained",
+  "retrieved_at": "2026-11-29",
+  "files": [
+    {
+      "file": "outfit.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf",
+      "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
+      "bytes": 110884
+    },
+    {
+      "file": "outfit-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/OFL.txt",
+      "sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
+      "bytes": 4389
+    },
+    {
+      "file": "redhatmono.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/redhatmono/RedHatMono%5Bwght%5D.ttf",
+      "sha256": "253377ac29ccce89cb1b5fb297c69812ffe993b0c436322b3656323ff30fd14f",
+      "bytes": 68356
+    },
+    {
+      "file": "redhatmono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/redhatmono/OFL.txt",
+      "sha256": "435fbfb7e66988b2a06686a4cb966faec733f35d8fe100a1601573c27f3e0bb8",
+      "bytes": 4394
+    }
+  ]
+}

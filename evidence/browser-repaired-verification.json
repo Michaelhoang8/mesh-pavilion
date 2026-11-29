@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "Actual browser download bytes independently reconciled against the original STL, attributed plane oracle and accepted native report; no application export helper imported.",
+  "report": {
+    "model_id": "reversed",
+    "report_sha256": "0bb21c9fa9fbaf1252413a95de0e083fbb90f8fac1337bcedc5e454743090cb1",
+    "triangles": 7392,
+    "exact_segments": 1084,
+    "independent_even_odd_area": 9320.563851166233,
+    "max_endpoint_delta": 0.0
+  },
+  "downloads": {
+    "json": {
+      "file": "evidence/browser-repaired.json",
+      "bytes": 474153,
+      "sha256": "c6c18b5de119f3ac0cba8b0a8c62afd721578d02492d360c60a7d91a7b0117a8"
+    },
+    "csv": {
+      "file": "evidence/browser-repaired.csv",
+      "bytes": 222470,
+      "sha256": "a2ea659e77107410f27877dc5ac4f0858baefb6b72c448baed78e2313dd212b5",
+      "exact_rows": 2168
+    },
+    "obj": {
+      "file": "evidence/browser-repaired.obj",
+      "bytes": 277126,
+      "sha256": "ab04deb0f6bc27d619331c773a0e27204407cb233eaeaec90dcbb89ca1a8e5a8",
+      "exact_vertices": 3688,
+      "exact_faces": 7392,
+      "applied_flips": 66
+    }
+  }
+}

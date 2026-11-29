@@ -1,0 +1,12 @@
+* text=auto eol=lf
+sources/** -text -whitespace
+docs/job-page.html -text -whitespace
+cpp/vendor/** -text -whitespace
+docs/THREE-LICENSE -text
+evidence/browser-* -text
+web/fonts/** -text
+web/fonts/*-OFL.txt whitespace=-blank-at-eol,-blank-at-eof
+*.png -text
+*.jpg -text
+*.woff2 -text
+*.pdf -text

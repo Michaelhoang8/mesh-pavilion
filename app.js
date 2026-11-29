@@ -225,11 +225,11 @@ function draw() {
     height * 0.5,
     Math.max(width, height) * 0.8,
   );
-  studio.addColorStop(0, "#fafaf7");
-  studio.addColorStop(1, "#e2e5df");
+  studio.addColorStop(0, "#20212b");
+  studio.addColorStop(1, "#121319");
   ctx.fillStyle = studio;
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = "#d3d7d1";
+  ctx.fillStyle = "#3b3c49";
   for (let y = 25; y < height; y += 25)
     for (let x = 25; x < width; x += 25) {
       ctx.beginPath();
@@ -268,7 +268,7 @@ function draw() {
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.fillStyle = color;
-    ctx.font = "9px Arial";
+    ctx.font = "12px Outfit";
     ctx.fillText(label, x + 3, y - 3);
   }
   const order = result.mesh.faces

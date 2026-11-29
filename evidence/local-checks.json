@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "executed_at": "2026-11-29T23:43:20.445381+00:00",
+  "checks": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "output_sha256": "70e6d52fca2ece5bea574c52f6fea0b438bb16c36063a40317cc0e691c1d8289",
+      "output_tail": "vite v7.3.8 building client environment for production...\ntransforming...\n\u2713 8 modules transformed.\nrendering chunks...\ncomputing gzip size...\n../web-dist/index.html                        8.43 kB \u2502 gzip:   2.42 kB\n../web-dist/assets/redhatmono-B-TxKSad.ttf   68.36 kB\n../web-dist/assets/outfit-vXxiUg8D.ttf      110.88 kB\n../web-dist/assets/index-CpXLw0T6.css        12.68 kB \u2502 gzip:   3.68 kB\n../web-dist/assets/index-B8rl_Azk.js        569.19 kB \u2502 gzip: 143.51 kB\n\u2713 built in 1.17s\nnpm notice run mesh-pavilion@2.0.0 build\nnpm notice run vite build\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+    },
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "exit_code": 0,
+      "output_sha256": "38ae6535d9e1a45e98d5724340b78d01a1540b13746ca568a696bc9949e82c48",
+      "output_tail": "\u2714 disconnected translated components keep independent topology and volumes (4.1061ms)\n\u2714 closed cube has sphere topology, correct area and signed volume (0.8853ms)\n\u2714 one reversed face is repaired without changing coordinates or unsigned area (0.6429ms)\n\u2714 open cube is a disk with one complete boundary loop (0.2811ms)\n\u2714 torus is genus one while the Mobius band is manifold but nonorientable (4.6677ms)\n\u2714 pinched vertices and overfull edges are diagnosed independently (0.2837ms)\n\u2714 OBJ round trips indices, supports relative references and rejects ambiguous polygon imports (1.386ms)\n\u2714 all 4096 cube winding assignments yield a valid consistent repair (404.755ms)\n\u2714 unused vertices, duplicate faces and degenerate geometry remain visible (0.6823ms)\n\u2139 tests 9\n\u2139 suites 0\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 529.1896\n"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "187883d58e12c8f03e22ecb0ec9eb1c7ab6edecffb3ff1c49b7b479ce071b2d8",
+      "output_tail": "npm notice run mesh-pavilion@2.0.0 check\nnpm notice run node --check core.js && node --check app.js && node --check worker.js && node --check web/app.js && node --check web/scene.js\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "6a51ac33b3ec640864fa25cdf889990644b362569c0a3fb84d5eb15580fc0eb1",
+      "output_tail": " [29/Nov/2026 17:43:16] \"POST /api/import HTTP/1.1\" 400 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:16] \"POST /api/import HTTP/1.1\" 400 -\r\nok\r\ntest_native_budget_failure_is_structured_http_and_next_run_succeeds (test_workbench.WorkbenchTests.test_native_budget_failure_is_structured_http_and_next_run_succeeds) ... 127.0.0.1 - - [29/Nov/2026 17:43:16] \"POST /api/section HTTP/1.1\" 503 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"POST /api/section HTTP/1.1\" 200 -\r\nok\r\ntest_oracle_rejects_attribution_geometry_source_and_hash_mutations (test_workbench.WorkbenchTests.test_oracle_rejects_attribution_geometry_source_and_hash_mutations) ... 127.0.0.1 - - [29/Nov/2026 17:43:17] \"POST /api/section HTTP/1.1\" 200 -\r\nok\r\ntest_real_legacy_route_redirect_worker_and_head (test_workbench.WorkbenchTests.test_real_legacy_route_redirect_worker_and_head) ... 127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /legacy HTTP/1.1\" 308 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /legacy/ HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"HEAD /legacy/ HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /legacy/worker.js HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /.git/config HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /cpp/mesh.cpp HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /assets/../../serve.py HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /sources/nist/publisher.html HTTP/1.1\" 404 -\r\nok\r\ntest_source_download_uses_accepted_verified_bytes_without_disk_reread (test_workbench.WorkbenchTests.test_source_download_uses_accepted_verified_bytes_without_disk_reread) ... 127.0.0.1 - - [29/Nov/2026 17:43:17] \"GET /source/artifact.stl HTTP/1.1\" 200 -\r\nok\r\n\r\n----------------------------------------------------------------------\r\nRan 21 tests in 3.261s\r\n\r\nOK\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/qualify_native.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "a598d38736a5a35fd9799e184bf1de7eb095888d6eee417b2c0aa35cbc128b49",
+      "output_tail": "Retained 13 native reports; 1722545 bytes\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/verify_reference.py",
+        "evidence/native-cases.json",
+        "--output",
+        "evidence/independent-reconciliation.json"
+      ],
+      "exit_code": 0,
+      "output_sha256": "33d827621c22255eef140f9645318fa842221a239df3abf413a6d42f08e9ea23",
+      "output_tail": "{\"passed\": true, \"cases\": 13, \"segments\": 10059, \"max_endpoint_delta\": 2.842170943040401e-14}\r\n"
+    }
+  ],
+  "native_build": {
+    "schema": 1,
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: C:/Projects/The Great Wall/outputs/job-targeted-projects/asset-streaming-runtime/.runtime/llvm-mingw-20261117-ucrt-x86_64/bin\nConfiguration file: C:/Projects/The Great Wall/outputs/job-targeted-projects/asset-streaming-runtime/.runtime/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-static"
+    ],
+    "platform": "Windows-11-10.0.26200-SP0",
+    "sources": {
+      "cpp/mesh.cpp": "e27698b3c2e34fc52232a0769f5272d0ce57dcecd15c1c91bc20a3d393b3f98c",
+      "cpp/vendor/json.hpp": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    "binary_sha256": "ca6713b0cf212c4762abdf239aa67153071982fa5aff5bb7d70f6b0af451f902"
+  },
+  "source_sha256": {
+    "app.js": "aaea2980ad1e315d0d95be3bcd635737a6ba464a364f249f3c024e1eff4a74bb",
+    "core.js": "42bc95705bca846bfde459c809ab54414680d121efa4d4f1f66b4cbd441a034a",
+    "cpp/mesh.cpp": "e27698b3c2e34fc52232a0769f5272d0ce57dcecd15c1c91bc20a3d393b3f98c",
+    "cpp/vendor/json.hpp": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+    "package-lock.json": "674b4794791f0532e7643daeca6b39d3350608c003126b9f5c22c59b8375d3fd",
+    "package.json": "c5d7beb1ddba2292be27d560c9019c6819d5cb4820c60d326f49fe30fe8758eb",
+    "pavilion/__init__.py": "c5b087dfab2a12b03ed92b3944785b85d11e4a5ff89b08066e2839e3d311e98b",
+    "pavilion/engine.py": "6ccd3beb1f0200b51e2392bcd7d54b82d1ccf203bdc804925e588b1a3f67c67b",
+    "pavilion/export.py": "4ae9acd7b6226ba2e3314ca872dd9c17157204d4e0de64f49bbd452d1ba2235f",
+    "pavilion/server.py": "fd32617687ab4dbc46eabf1333f3055d77c4505041e892bdbe7e9cfc1074d491",
+    "pavilion/source.py": "bd03ababce2af7fa7a8c0306fafb3cec8b426a30159a925e724da8c08b9b7cf5",
+    "run.py": "6a9540aad82177067740e8444c39c3aa970841cd9e207310a50b66d03fbde947",
+    "scripts/acquire.py": "646d55a36b6283c346f16bf2dbe0b692c0a8debe7c3523ec9caa88df28e7abd6",
+    "scripts/browser_checks.py": "2b4d735af8ae403d0d795637cf0b895e29a9b3d8e91aaa645de74f7582ec6f7e",
+    "scripts/build_native.py": "33baf620b61e9a9ad2dd92a52ab5bf0a68bfa68005240430c0f01bf9dfa4a924",
+    "scripts/fetch_windows_toolchain.py": "3dbcdc198b368ce1a989f82bdf43ae3a6bfed8b05cbf0f84633749eb81210de9",
+    "scripts/finalize.py": "529c92b1c3c7c5f9c4b3cad867cb9b5092f137403b3193e99265f577bb7ddfb1",
+    "scripts/qualify_native.py": "4ab2ad9b5d6ce0ce8434b590294aa8b7fdf9ef40ae2c310296b406d857cca491",
+    "scripts/validate.py": "49e83d29f8b73f1d6ebc2fdd266c98fdae1845539b96e3f7012764b7c894b53e",
+    "scripts/verify_exports.py": "d2ba6900518a398c5d6037831d95095f5a454241583264ce98e737b316e8abcf",
+    "scripts/verify_reference.py": "3f5e94e1b11d8cd85a0191fca19484094bcb0f57a7a71bd0cadb94ace72938ec",
+    "serve.py": "8814c91e52a62bccc3d664a95f32db08a6ed0a7643af25d8188abbd456c672e1",
+    "tests/core.test.js": "cd32c1e9b07d1aaf6c680f85a6735a9f5b1bf8c196e6aa80580e2e5d30e72f2f",
+    "tests/test_native.py": "5332fee0488d6cc281b0d7cd2ad07029f9d859cbeba0ac14486ea5931fc7249b",
+    "tests/test_server.py": "3785ebd02bd68637d4fbb038ffab00cce2b0d16eb50ea0d9961dcd11ceb71311",
+    "tests/test_workbench.py": "ae8d7ca33fe468298ff27fe66d52ada840fbef3ce3a66fc4ef4887e5263d3bdc",
+    "vite.config.js": "51bf798d0cc790fd8337dde8e873012bc14208363535f03d2f70811bef7cea70",
+    "web/app.js": "567a13e57c26569e4b0ad0f5980065059d20aaa6a2950d61ebdc3655b4fefa8a",
+    "web/index.html": "bfa7bcd524d6dbed70bcbe7807045d0b3fee097c903df5300e7165deb0480781",
+    "web/legacy.css": "d99d4203ab26f917a6873322865823a803abb96ee95ebdb05d7bbdd48c295aff",
+    "web/scene.js": "0be1380771111f098eeb5184bfd6ae59d5bffe2b87f1b0b1367593a215440b76",
+    "web/style.css": "c9f9c788f784aa3880459dc694d936f7252b0c1c884af7e13c016108345e77d2",
+    "worker.js": "dd524e712cfd72216edc05200e40fa228bced1d6b6d9155e01a8bfffbb4494b4"
+  }
+}

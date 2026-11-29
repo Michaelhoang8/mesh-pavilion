@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Actual browser download bytes independently reconciled against the original STL, attributed plane oracle and accepted native report; no application export helper imported.",
+  "report": {
+    "model_id": "nist",
+    "report_sha256": "f3a682f36956fc8775fcf76dc593dc22e3aaf363a207104a5347f6103f6847d6",
+    "triangles": 7392,
+    "exact_segments": 1084,
+    "independent_even_odd_area": 9320.563851166233,
+    "max_endpoint_delta": 0.0
+  },
+  "downloads": {
+    "json": {
+      "file": "evidence/browser-nist.json",
+      "bytes": 462352,
+      "sha256": "bc9e21668842b690c717aeaef7ad3964c56c2b71430e9f334861a2f57d2b6a4b"
+    },
+    "csv": {
+      "file": "evidence/browser-nist.csv",
+      "bytes": 222470,
+      "sha256": "a2ea659e77107410f27877dc5ac4f0858baefb6b72c448baed78e2313dd212b5",
+      "exact_rows": 2168
+    },
+    "svg": {
+      "file": "evidence/browser-nist.svg",
+      "bytes": 90596,
+      "sha256": "4859952839590e0986d7ccba53abece8705217d5a31e83906b0461bb58541a73",
+      "exact_segments": 1084,
+      "viewbox_matches_section_bounds": true
+    }
+  }
+}

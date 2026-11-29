@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-29T23:43:11.030525+00:00",
+  "source": "Actual running local application at http://127.0.0.1:8914; no generated screenshots or image editing",
+  "image_format": "JPEG as emitted by CUA",
+  "captures": [
+    {
+      "path": "docs/screenshots/overview.jpg",
+      "bytes": 119816,
+      "sha256": "0ca3c4ba1e6f94defad5d3ef6bb4bba1811097a6b693d80e164e39d9abec7701",
+      "pixel_dimensions": [
+        1265,
+        824
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:38:37.675675+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Original NIST model, horizontal Z = 8.5 mm: 22 closed contours, 702.05 mm displayed length, 9,320.56 mm^2 displayed even-odd area."
+    },
+    {
+      "path": "docs/screenshots/source.jpg",
+      "bytes": 51890,
+      "sha256": "09d28d04dac742257b9c73867389916d9245089122e95f521d97855753443bd7",
+      "pixel_dimensions": [
+        1265,
+        712
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:36:37.551472+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Actual Source dialog with original publisher identity, raw/model hashes, declared units and source links."
+    },
+    {
+      "path": "docs/screenshots/face-inspector.jpg",
+      "bytes": 125844,
+      "sha256": "cfead192b3782e672b4a95bfaffbe1ca35d3f3ad9ad5e20619bcfe4a2a922b6d",
+      "pixel_dimensions": [
+        1265,
+        824
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:37:03.878770+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Face 2723 selected in the actual running workspace; source indices/coordinates and one attributed section segment shown."
+    },
+    {
+      "path": "docs/screenshots/oblique.jpg",
+      "bytes": 115978,
+      "sha256": "ba9df77152c6c426f06f3c511e67e813908b164a5e45d882523cb360ba500f1c",
+      "pixel_dimensions": [
+        1265,
+        824
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:37:18.652657+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Actual Oblique preset and Compute: normal [0.6, 0, 0.8], displayed offset 46.4264 mm, 4 closed contours, 425.43 mm displayed length; 10 tangents / 1 open endpoint / 1 branch cause area withholding."
+    },
+    {
+      "path": "docs/screenshots/winding-audit.jpg",
+      "bytes": 53140,
+      "sha256": "bb24f1d90ca9632ac347021c1e0efc1a9333b89848068dd96a103e850702c3fc",
+      "pixel_dimensions": [
+        1265,
+        712
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:37:59.040853+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Authored reversed-face fixture: 196 winding conflicts before correction; native surface audit."
+    },
+    {
+      "path": "docs/screenshots/repair.jpg",
+      "bytes": 118301,
+      "sha256": "dcbc7551584413ab7211d37e44538b39cc3988231f0868bb1f486f078851ed14",
+      "pixel_dimensions": [
+        1265,
+        824
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:38:05.592224+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Actual application of 66 winding flips: 0 conflicts and algebraic volume 100,981.048974 mm^3; original source coordinates retained."
+    },
+    {
+      "path": "docs/screenshots/coplanar.jpg",
+      "bytes": 117525,
+      "sha256": "1bdc52d5e1a22f1edea50e93b88a142e6962863d500becd8e22056355fb34f41",
+      "pixel_dimensions": [
+        1265,
+        824
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:38:26.892028+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Original NIST at Z = 0: 208 coplanar faces and 292 tangent contacts; filled area withheld."
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "bytes": 89816,
+      "sha256": "b8375c6027f97f113fe0bb86615af1e1c2c911466d2a7c2fa4ad9322f98304e8",
+      "pixel_dimensions": [
+        375,
+        2072
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:41:11.913266+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Actual mobile original NIST workflow after legend wrapping and visible import-units declaration; 390 CSS inner width, 375 client/scroll width, fonts loaded."
+    },
+    {
+      "path": "docs/screenshots/legacy.jpg",
+      "bytes": 76833,
+      "sha256": "ddacd5e2a5ca30970422a99b4752d09b56af50653c813c6812419875a5de3c2c",
+      "pixel_dimensions": [
+        1265,
+        791
+      ],
+      "stored_file_mtime_utc": "2026-11-29T23:40:45.668060+00:00",
+      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "workflow": "Preserved original worker engine, Torus: 128 vertices / 256 triangles / 384 edges, area 13.2505; final dark footer/reset/Finish controls."
+    }
+  ],
+  "viewport_notes": {
+    "mobile": {
+      "inner_width": 390,
+      "client_width": 375,
+      "scroll_width": 375,
+      "viewport_height": 844
+    },
+    "desktop": "Exact image pixel dimensions retained; no unrecorded desktop viewport dimensions inferred."
+  },
+  "version_note": "The seven desktop source/geometry captures precede CSS-only refinements to the mobile legend/import-units layout and legacy footer/reset/select contrast. Those refinements do not change desktop main appearance or numerical behavior. mobile.jpg and legacy.jpg were recaptured afterward. The final bundle hashes below identify delivery, not a claim that every earlier capture loaded the final CSS bundle.",
+  "final_bundles": [
+    {
+      "path": "web-dist/assets/index-B8rl_Azk.js",
+      "bytes": 569188,
+      "sha256": "2a4571047184f1def6bca042abc4f7a245284c3267a6bdba6b8d9fec94ab6c02"
+    },
+    {
+      "path": "web-dist/assets/index-CpXLw0T6.css",
+      "bytes": 12681,
+      "sha256": "03f0e0c5ea28466e8cbb09442ffdfd35b80a6a13d67890a4a23e080e186a6145"
+    }
+  ]
+}

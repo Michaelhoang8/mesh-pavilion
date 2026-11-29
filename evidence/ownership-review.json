@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-11-29T23:32:03.065511+00:00",
+  "reviewer": "Independent event-platform peer",
+  "scope": [
+    "Read-only inspection of binary STL/import/parameter bounds, immutable model copying, native source/binary identity checks, worker slots, timeout cleanup and HTTP/export boundaries",
+    "Focused re-read of native-timeout translation and source inspection of actual-child/temporary-HTTP regression tests"
+  ],
+  "finding": {
+    "issue": "subprocess.TimeoutExpired escaped the HTTP exception contract after the native process was stopped, leaving a request without a structured recoverable response",
+    "status": "resolved",
+    "resolution": "Engine catches TimeoutExpired explicitly, kills and reaps the owned child, then raises RuntimeError. HTTP maps that to 503; body-read deadline remains 408. Finally releases the native slot."
+  },
+  "reviewed_files": {
+    "pavilion/source.py": "bd03ababce2af7fa7a8c0306fafb3cec8b426a30159a925e724da8c08b9b7cf5",
+    "pavilion/engine.py": "6ccd3beb1f0200b51e2392bcd7d54b82d1ccf203bdc804925e588b1a3f67c67b",
+    "pavilion/server.py": "fd32617687ab4dbc46eabf1333f3055d77c4505041e892bdbe7e9cfc1074d491",
+    "pavilion/export.py": "4ae9acd7b6226ba2e3314ca872dd9c17157204d4e0de64f49bbd452d1ba2235f",
+    "tests/test_native.py": "5332fee0488d6cc281b0d7cd2ad07029f9d859cbeba0ac14486ea5931fc7249b",
+    "tests/test_workbench.py": "ae8d7ca33fe468298ff27fe66d52ada840fbef3ce3a66fc4ef4887e5263d3bdc"
+  },
+  "remaining_material_findings": [],
+  "execution_by_this_reviewer": "None. No native process, tests, browser, preview, app database or live service was executed or modified. Tests and owner-reported runs are source-reviewed only.",
+  "limits": "Bounded ownership/request review, not an independent geometry or numerical verification. Output length is checked after communicate; no total process-memory cap or abrupt-parent-death cleanup guarantee is inferred.",
+  "source_only_followups": [
+    {
+      "at": "2026-11-29T23:40:12.027838+00:00",
+      "scope": "Read only accepted-snapshot construction and source-download route, plus regression source; no test or live HTTP execution",
+      "change": "verified_source retains the exact bytes it hashed. Service shares that accepted snapshot between presets and source download routes, preventing a later disk reread from replacing the verified source bytes. The regression forbids Path.read_bytes during a real temporary HTTP download."
+    }
+  ]
+}

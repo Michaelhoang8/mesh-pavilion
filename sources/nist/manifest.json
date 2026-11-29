@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "retrieved_at": "2026-11-29T23:08:09.387106+00:00",
+  "publisher": "National Institute of Standards and Technology (NIST)",
+  "title": "NIST Additive Manufacturing Test Artifact",
+  "publisher_page": "https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test",
+  "licence": "Public domain under 17 USC 105; see original publisher disclaimer.",
+  "attribution": "Moylan, Slotwinski, Cooke, Jurrens and Donmez, NIST. Experimental design; no NIST endorsement or certification.",
+  "units": "millimetres, established by Figure 7 caption in the design paper; STL itself has no unit metadata",
+  "files": [
+    {
+      "file": "artifact.zip",
+      "url": "https://www.nist.gov/system/files/documents/el/isd/sbm/NIST-Test-Artifact-stl.zip",
+      "resolved_url": "https://www.nist.gov/system/files/documents/el/isd/sbm/NIST-Test-Artifact-stl.zip",
+      "bytes": 68043,
+      "sha256": "9fb102d907855e8a9b64c03e81f93d6aad0b174ff038c60f2669c5dfe189368b"
+    },
+    {
+      "file": "engineering-drawing.pdf",
+      "url": "https://www.nist.gov/system/files/documents/el/isd/sbm/EngineeringDrawing.pdf",
+      "resolved_url": "https://www.nist.gov/system/files/documents/el/isd/sbm/EngineeringDrawing.pdf",
+      "bytes": 69624,
+      "sha256": "97207b4e2ca11b4cb2b711a2b9665c6fe8fcd3011a334e572196690eaebea009"
+    },
+    {
+      "file": "design-paper.pdf",
+      "url": "https://www.nist.gov/system/files/documents/el/isd/sbm/Moylan-SFF-Test-Artifact.pdf",
+      "resolved_url": "https://www.nist.gov/system/files/documents/el/isd/sbm/Moylan-SFF-Test-Artifact.pdf",
+      "bytes": 1006148,
+      "sha256": "c9b22538a823ca513c7b6b4b0830a342ca1ac945cbabee05cfa2924dfae4b339"
+    },
+    {
+      "file": "publisher.html",
+      "url": "https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test",
+      "resolved_url": "https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test",
+      "bytes": 82367,
+      "sha256": "20b017d6e6f675551a2617ceeeee26b00046222c19a5616a7a20d346c8e577b6",
+      "original_response": {
+        "bytes": 82426,
+        "sha256": "0436044d77f2e78602eb8ee4a26646b64a183bf0dc5a26912b8ad929be2f0edd"
+      },
+      "redaction": {
+        "kind": "Embedded Mapbox access-token strings",
+        "replacements": 1,
+        "scope": "Only matched credential strings are replaced; publisher prose and source-file links are unchanged."
+      }
+    },
+    {
+      "file": "artifact.stl",
+      "archive_member": "NIST Test Artifact online.STL",
+      "bytes": 369684,
+      "sha256": "f46099714f8dd06096ecb5110124445cb2aea771254a7d1a56202f22db9aa6f7"
+    }
+  ]
+}

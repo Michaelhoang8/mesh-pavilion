@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14151a" />
+    <title>Mesh Pavilion — section inspection</title>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mesh Pavilion home"
+        ><svg viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M17 3 31 27H3Z M17 3v24 M3 27l21-12M31 27 10 15" /></svg
+        >Mesh Pavilion</a
+      >
+      <span class="workbench-name">SECTION INSPECTION</span>
+      <nav aria-label="Workspace">
+        <button id="source-button" disabled>Source</button
+        ><a href="/legacy/">Legacy</a>
+        <details class="export">
+          <summary>Export</summary>
+          <div id="exports"><span>Compute a section first.</span></div>
+        </details>
+      </nav>
+    </header>
+    <p id="error" class="error" role="alert" hidden></p>
+    <main class="workspace" aria-busy="true">
+      <aside class="controls">
+        <div class="model-heading">
+          <span id="kind" class="eyebrow">SOURCE MODEL</span>
+          <h1 id="model-title">NIST AM<br />test artifact</h1>
+          <p id="model-meta" class="secondary">Loading verified source…</p>
+        </div>
+        <label class="field">Model<select id="model" disabled></select></label>
+        <div class="import-row">
+          <button id="import-button" disabled>Import binary STL</button
+          ><input id="file" type="file" accept=".stl" hidden /><label
+            >Units<select id="units">
+              <option value="mm">mm</option>
+              <option value="unit">Unspecified</option>
+            </select></label
+          >
+        </div>
+        <div class="rule"></div>
+        <div class="section-heading">
+          <h2>Cutting plane</h2>
+          <span id="pending" class="secondary">Loading</span>
+        </div>
+        <div class="axes" role="group" aria-label="Plane normal preset">
+          <button data-axis="x" disabled>X</button
+          ><button data-axis="y" disabled>Y</button
+          ><button data-axis="z" class="selected" disabled>Z</button
+          ><button data-axis="oblique" disabled>Oblique</button>
+        </div>
+        <div class="normal-fields">
+          <label
+            >Normal X<input
+              id="nx"
+              type="number"
+              min="-1"
+              max="1"
+              step="any"
+              value="0"
+              disabled /></label
+          ><label
+            >Y<input
+              id="ny"
+              type="number"
+              min="-1"
+              max="1"
+              step="any"
+              value="0"
+              disabled /></label
+          ><label
+            >Z<input
+              id="nz"
+              type="number"
+              min="-1"
+              max="1"
+              step="any"
+              value="1"
+              disabled
+          /></label>
+        </div>
+        <label class="offset-label" for="offset"
+          >Offset from model origin <span class="unit-label">mm</span></label
+        >
+        <input
+          id="offset"
+          class="offset"
+          type="number"
+          min="-200000"
+          max="200000"
+          step="any"
+          value="8.5"
+          disabled
+        />
+        <input
+          id="offset-range"
+          aria-label="Plane offset slider"
+          type="range"
+          min="0"
+          max="17"
+          step="0.05"
+          value="8.5"
+          disabled
+        />
+        <div class="range-label">
+          <span id="range-min">0</span><span id="range-max">17</span>
+        </div>
+        <details class="precision">
+          <summary>Numerical settings</summary>
+          <label class="field"
+            >Classification epsilon<select id="epsilon" disabled>
+              <option value="1e-7">0.0000001</option>
+              <option value="0.000001">0.000001</option>
+              <option value="0.00001">0.00001</option>
+            </select></label
+          >
+          <p class="secondary">
+            Points within epsilon are projected onto the plane. Coordinates are
+            never welded by distance.
+          </p>
+        </details>
+        <button id="compute" class="primary" disabled>Compute section</button>
+        <p id="compute-note" class="secondary status" aria-live="polite">
+          Native C++ analysis
+        </p>
+        <div class="rule"></div>
+        <div class="section-heading">
+          <h2>Surface audit</h2>
+          <button id="audit-button" class="text-button" disabled>
+            Details
+          </button>
+        </div>
+        <dl id="audit-summary" class="audit-summary"></dl>
+        <button id="repair" disabled>Apply winding correction</button>
+        <p id="repair-note" class="secondary">Source file remains unchanged.</p>
+        <div class="display-options">
+          <label><input id="clip" type="checkbox" />Cutaway</label
+          ><label><input id="wire" type="checkbox" />Triangles</label
+          ><label><input id="plane" type="checkbox" checked />Plane</label>
+        </div>
+      </aside>
+      <section class="drawing-space" aria-label="Mesh and section views">
+        <div class="viewport" id="viewport">
+          <div class="viewport-toolbar">
+            <span id="view-caption">MODEL SPACE</span>
+            <div role="group" aria-label="Camera view">
+              <button data-camera="iso" class="selected">Isometric</button
+              ><button data-camera="top">Top</button
+              ><button data-camera="front">Front</button
+              ><button id="fit">Fit</button>
+            </div>
+          </div>
+          <canvas
+            id="mesh-canvas"
+            tabindex="0"
+            aria-label="3D mesh. Drag to orbit, wheel to zoom. Use camera buttons for fixed views; source faces can also be selected by number."
+          ></canvas>
+          <div class="viewport-bottom">
+            <span id="mesh-count">7,392 triangles</span
+            ><span
+              ><i class="legend-line"></i>Section
+              <i class="legend-face"></i>Selected face</span
+            ><span class="interaction-hint"
+              >Drag to orbit · Scroll to zoom</span
+            >
+          </div>
+          <div class="face-inspector" id="face-inspector" hidden>
+            <button id="close-face" aria-label="Close face inspector">
+              Close
+            </button>
+            <div id="face-details"></div>
+          </div>
+        </div>
+        <section class="section-dock" aria-label="Computed planar section">
+          <div class="section-sheet">
+            <div class="sheet-heading">
+              <h2>Section drawing</h2>
+              <span id="section-caption">Waiting for native result</span>
+            </div>
+            <svg
+              id="section-svg"
+              role="img"
+              aria-label="Computed section contours in the plane coordinate frame"
+              viewBox="0 0 100 100"
+            ></svg
+            ><span class="sheet-unit"
+              >Plane coordinates · <span class="unit-label">mm</span></span
+            >
+          </div>
+          <div class="section-readout">
+            <span class="eyebrow">ACCEPTED RESULT</span>
+            <dl id="section-metrics"></dl>
+            <p id="section-warning" class="secondary"></p>
+            <label class="face-select"
+              >Inspect source face<input
+                id="face-number"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                disabled
+              /><button id="inspect-face" disabled>Inspect</button></label
+            >
+            <p id="report-id" class="secondary hash"></p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog id="source-dialog">
+      <div class="dialog-header">
+        <h2>Source & provenance</h2>
+        <button data-close="source-dialog">Close</button>
+      </div>
+      <div id="source-details"></div>
+    </dialog>
+    <dialog id="audit-dialog">
+      <div class="dialog-header">
+        <h2>Surface audit</h2>
+        <button data-close="audit-dialog">Close</button>
+      </div>
+      <div id="audit-details"></div>
+    </dialog>
+  </body>
+</html>

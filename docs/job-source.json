@@ -1,0 +1,25 @@
+{
+  "title": "Intermediate Software Developer — Geometry & Engineering Applications",
+  "employer": "Metafold",
+  "url": "https://www.metafold3d.com/careers",
+  "verified_at": "2026-11-29",
+  "status": "Full official careers page live, role listed under Open roles with application instructions. No application submitted.",
+  "location": "Hybrid; Toronto preferred, strong candidates elsewhere in Canada considered",
+  "seniority": "Intermediate: several years of professional software development; a stretch reference, not an entry-level listing",
+  "posted_date": null,
+  "date_limit": "No original publication date is displayed; verified-live date does not imply posting date.",
+  "skills": [
+    "C++ or comparable compiled language",
+    "3D geometry and numerical computation",
+    "vectors, matrices and coordinate transformations",
+    "debugging, profiling and reliability",
+    "tests, automation, code review and documentation"
+  ],
+  "project_mapping": "Native C++ mesh quality and planar sections; adversarial geometry and independent numerical reconciliation; bounded local delivery. No actual manufacturing measurement, CAD B-rep kernel or Metafold product implementation.",
+  "page_sha256": "0341219bfdda080c224fd6697ae16f34898788bddb9fcd96ecaa83c81791faac",
+  "secondary_not_selected": {
+    "employer": "Autodesk",
+    "requisition": "26WD100579",
+    "reason": "Official indexed text available, but branded read has no extractable lines and CXS throttled. Not represented as live verified."
+  }
+}

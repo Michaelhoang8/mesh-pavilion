@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-29T23:43:11.041294+00:00",
+  "performed_by": "Parent agent through actual CUA browser; this record consolidates its reported observations and retained native downloads",
+  "origin": "http://127.0.0.1:8914",
+  "workflows": [
+    "Original NIST model, horizontal Z = 8.5 mm: 22 closed contours, 702.05 mm displayed length, 9,320.56 mm^2 displayed even-odd area.",
+    "Actual Source dialog with original publisher identity, raw/model hashes, declared units and source links.",
+    "Face 2723 selected in the actual running workspace; source indices/coordinates and one attributed section segment shown.",
+    "Actual Oblique preset and Compute: normal [0.6, 0, 0.8], displayed offset 46.4264 mm, 4 closed contours, 425.43 mm displayed length; 10 tangents / 1 open endpoint / 1 branch cause area withholding.",
+    "Authored reversed-face fixture: 196 winding conflicts before correction; native surface audit.",
+    "Actual application of 66 winding flips: 0 conflicts and algebraic volume 100,981.048974 mm^3; original source coordinates retained.",
+    "Original NIST at Z = 0: 208 coplanar faces and 292 tangent contacts; filled area withheld.",
+    "Actual mobile original NIST workflow after legend wrapping and visible import-units declaration; 390 CSS inner width, 375 client/scroll width, fonts loaded.",
+    "Preserved original worker engine, Torus: 128 vertices / 256 triangles / 384 edges, area 13.2505; final dark footer/reset/Finish controls.",
+    "Winding correction was actually reverted; conflicts returned to 196.",
+    "Actual browser attachment downloads retained unchanged for NIST JSON/CSV/SVG and corrected-fixture JSON/CSV/OBJ.",
+    "Main and legacy console logs were empty in final checks; Outfit loaded."
+  ],
+  "actual_downloads": [
+    {
+      "path": "evidence/browser-nist.json",
+      "bytes": 462352,
+      "sha256": "bc9e21668842b690c717aeaef7ad3964c56c2b71430e9f334861a2f57d2b6a4b"
+    },
+    {
+      "path": "evidence/browser-nist.csv",
+      "bytes": 222470,
+      "sha256": "a2ea659e77107410f27877dc5ac4f0858baefb6b72c448baed78e2313dd212b5"
+    },
+    {
+      "path": "evidence/browser-nist.svg",
+      "bytes": 90596,
+      "sha256": "4859952839590e0986d7ccba53abece8705217d5a31e83906b0461bb58541a73"
+    },
+    {
+      "path": "evidence/browser-repaired.json",
+      "bytes": 474153,
+      "sha256": "c6c18b5de119f3ac0cba8b0a8c62afd721578d02492d360c60a7d91a7b0117a8"
+    },
+    {
+      "path": "evidence/browser-repaired.csv",
+      "bytes": 222470,
+      "sha256": "a2ea659e77107410f27877dc5ac4f0858baefb6b72c448baed78e2313dd212b5"
+    },
+    {
+      "path": "evidence/browser-repaired.obj",
+      "bytes": 277126,
+      "sha256": "ab04deb0f6bc27d619331c773a0e27204407cb233eaeaec90dcbb89ca1a8e5a8"
+    }
+  ],
+  "independent_download_checks": [
+    "evidence/browser-nist-verification.json",
+    "evidence/browser-repaired-verification.json"
+  ],
+  "proof_scope": {
+    "nist": "1,084 exact source-attributed segments,2,168 exact CSV endpoints,1,084 SVG segments plus coordinate bounds.",
+    "repaired": "2,168 exact CSV endpoints, all 3,688 original vertices and 7,392 faces; 66 flips exactly recover original NIST winding."
+  },
+  "captured_screenshots": "docs/screenshots/manifest.json",
+  "final_source_sha256": {
+    "web/app.js": "567a13e57c26569e4b0ad0f5980065059d20aaa6a2950d61ebdc3655b4fefa8a",
+    "web/scene.js": "0be1380771111f098eeb5184bfd6ae59d5bffe2b87f1b0b1367593a215440b76",
+    "web/style.css": "c9f9c788f784aa3880459dc694d936f7252b0c1c884af7e13c016108345e77d2",
+    "web/legacy.css": "d99d4203ab26f917a6873322865823a803abb96ee95ebdb05d7bbdd48c295aff",
+    "pavilion/server.py": "fd32617687ab4dbc46eabf1333f3055d77c4505041e892bdbe7e9cfc1074d491",
+    "pavilion/source.py": "bd03ababce2af7fa7a8c0306fafb3cec8b426a30159a925e724da8c08b9b7cf5",
+    "pavilion/engine.py": "6ccd3beb1f0200b51e2392bcd7d54b82d1ccf203bdc804925e588b1a3f67c67b",
+    "cpp/mesh.cpp": "e27698b3c2e34fc52232a0769f5272d0ce57dcecd15c1c91bc20a3d393b3f98c"
+  },
+  "resolved_browser_findings": [
+    "Default epsilon select value mismatch fixed before successful native workflows.",
+    "Final legacy footer/reset/select contrast and mobile legend/units layout corrected and recaptured."
+  ],
+  "limits": "Targeted actual workflows; not a full accessibility audit, remote deployment test or manufacturing measurement. Hosted CI browser checks are separate evidence."
+}

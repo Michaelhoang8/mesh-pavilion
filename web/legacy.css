@@ -1,0 +1,175 @@
+@font-face {
+  font-family: Outfit;
+  src: url("/fonts/outfit.ttf");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url("/fonts/redhatmono.ttf");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  font:
+    16px/1.5 Outfit,
+    sans-serif;
+  color: #e4e2ec;
+  background: #14151a;
+  --line: #44414e;
+  --muted: #b9b4c7;
+  --accent: #d8b87c;
+  color-scheme: dark;
+}
+body,
+header,
+.objects,
+.properties,
+.export-menu > div,
+.topology,
+.tab-content,
+dialog {
+  background: #1b1c24 !important;
+  color: #e4e2ec;
+}
+button,
+input,
+select,
+textarea {
+  font-family: Outfit, sans-serif;
+  font-size: 14px;
+  background: #292832;
+  color: #eee6f3;
+  border-color: #524a5a;
+}
+button:hover:not(:disabled) {
+  background: #3b3442;
+}
+header,
+.model-button,
+.objects h2,
+.properties h2,
+.properties h3,
+header button,
+label,
+summary,
+.tabs button {
+  font-family: Outfit, sans-serif;
+  font-size: 14px !important;
+}
+.document-type,
+.model-meta,
+.section-label,
+footer,
+.caption,
+.hint,
+.toolbar span,
+.status {
+  font-family: Outfit, sans-serif;
+  font-size: 12px !important;
+  color: #c0b8cb;
+}
+pre,
+code,
+td,
+.value,
+.stat-value {
+  font-family: "Red Hat Mono", monospace;
+  font-size: 12px !important;
+}
+h1,
+h2,
+h3 {
+  font-family: Outfit, sans-serif;
+}
+a {
+  color: #dec18e;
+}
+.editor {
+  min-height: 700px;
+}
+.model-button.active,
+.tabs button.active {
+  background: #41372a;
+  color: #f6dba8;
+}
+.model-button:hover {
+  background: #35313d;
+}
+canvas {
+  background: #171820 !important;
+}
+.view-tools,
+.health,
+#topology-toggle,
+#topology-panel,
+.view-title,
+.finish-control {
+  background: #23232ddd !important;
+  color: #e4ddeb !important;
+}
+.numbers strong {
+  font:
+    22px "Red Hat Mono",
+    monospace;
+  color: #eee6f3;
+}
+.metrics dt,
+.metrics dd,
+.component h3,
+.component p,
+.file-note,
+.hint,
+#topology-panel button,
+.panel-bar button,
+.footer,
+.picked-edge {
+  color: #c8c0d1 !important;
+}
+.metrics dd,
+.component p,
+#edge-list button {
+  font-family: "Red Hat Mono", monospace;
+  font-size: 12px !important;
+}
+.file-note,
+.legend,
+.hint,
+#status,
+#error,
+.component small,
+#edge-list small,
+footer {
+  font-size: 12px !important;
+  font-family: Outfit, sans-serif;
+}
+#topology-panel .component {
+  border-color: #5c5364;
+}
+#edge-list button[aria-pressed="true"] {
+  background: #51402f;
+}
+.model-button[aria-pressed="true"] {
+  background: #34313d;
+  border-color: #74624c;
+}
+.picked-edge {
+  background: #2c2734 !important;
+}
+.panel-bar button[aria-selected="true"] {
+  color: #f3dcad !important;
+}
+footer {
+  background: #1b1c24 !important;
+  color: #c8c0d1 !important;
+}
+.view-title button,
+.finish-control select {
+  background: #292832 !important;
+  color: #eee6f3 !important;
+  border-color: #74687f !important;
+  font:
+    14px/1.4 Outfit,
+    sans-serif !important;
+  color-scheme: dark;
+}

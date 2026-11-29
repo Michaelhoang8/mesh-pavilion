@@ -1,0 +1,87 @@
+{
+  "reviewed_utc": "2026-11-29T23:31:43.617045+00:00",
+  "reviewer": "independent detection-engineering agent",
+  "status": "passed",
+  "executed": [
+    "Existing Python suite: 20 cases through isolated test servers/native children; live preview unchanged.",
+    "Five additional native precision probes with expected values from represented coordinate differences."
+  ],
+  "source_review": [
+    "Edge incidence and vertex links, orientability parity and minimum face flips per component.",
+    "Topologically keyed section endpoints and source-face attribution; normal normalization and absolute epsilon contract.",
+    "Coplanar, tangent, open, branched, intersecting and epsilon-short cases withhold filled area.",
+    "Even-odd loop nesting and translated shoelace area; no 3D self-intersection/solid certification claim."
+  ],
+  "resolved_findings": [
+    {
+      "issue": "Global UV shoelace products cancelled a valid tiny translated section to zero.",
+      "before_probe": {
+        "nominal_side": 1e-06,
+        "translation_xy": 10000,
+        "expected_area": 1.0000006770716264e-12,
+        "observed_area": 0.0
+      },
+      "resolution": "Subtract a per-loop anchor before multiplication; exact independent probes below now pass."
+    },
+    {
+      "issue": "Shared-endpoint pairs bypassed the sweep comparison counter.",
+      "resolution": "All sweep candidate pairs count toward the 2,000,000 limit; nesting also has an explicit work bound. This follow-up is source-reviewed, not a reviewer stress execution."
+    }
+  ],
+  "precision_probes": [
+    {
+      "nominal_side": 1,
+      "translation_xy": 0,
+      "represented_side": 1,
+      "expected_area": 1,
+      "actual_area": 1.0,
+      "actual_length": 4.0,
+      "status": "passed"
+    },
+    {
+      "nominal_side": 0.0001,
+      "translation_xy": 10000,
+      "represented_side": 9.999999929277692e-05,
+      "expected_area": 9.999999858555384e-09,
+      "actual_area": 9.999999858555384e-09,
+      "actual_length": 0.0003999999971711077,
+      "status": "passed"
+    },
+    {
+      "nominal_side": 1e-06,
+      "translation_xy": 10000,
+      "represented_side": 1.0000003385357559e-06,
+      "expected_area": 1.0000006770716264e-12,
+      "actual_area": 1.0000006770716264e-12,
+      "actual_length": 4.0000013541430235e-06,
+      "status": "passed"
+    },
+    {
+      "nominal_side": 1e-08,
+      "translation_xy": 10000,
+      "represented_side": 1.0000803740695119e-08,
+      "expected_area": 1.0001607545990148e-16,
+      "actual_area": 1.0001607545990148e-16,
+      "actual_length": 4.0003214962780476e-08,
+      "status": "passed"
+    },
+    {
+      "nominal_side": 1e-06,
+      "translation_xy": 99999,
+      "represented_side": 9.999930625781417e-07,
+      "expected_area": 9.999861252044112e-13,
+      "actual_area": 9.999861252044112e-13,
+      "actual_length": 3.999972250312567e-06,
+      "status": "passed"
+    }
+  ],
+  "reviewed_files": {
+    "cpp/mesh.cpp": "e27698b3c2e34fc52232a0769f5272d0ce57dcecd15c1c91bc20a3d393b3f98c",
+    "pavilion/source.py": "90ae42e808066514f2343a6219435049fe18652764f172ebb5a1d3ebb1973b0e",
+    "pavilion/engine.py": "6ccd3beb1f0200b51e2392bcd7d54b82d1ccf203bdc804925e588b1a3f67c67b",
+    "scripts/verify_reference.py": "3f5e94e1b11d8cd85a0191fca19484094bcb0f57a7a71bd0cadb94ace72938ec",
+    "tests/test_native.py": "5332fee0488d6cc281b0d7cd2ad07029f9d859cbeba0ac14486ea5931fc7249b",
+    "tests/test_workbench.py": "39507028e397cf94dc3d2a1e135c1c10081155b7b4de026ddaae1711a8d25f91"
+  },
+  "limits": "No source edits, native rebuild, live-preview/browser actions, or publisher-corpus requalification by reviewer. The owner independently reconciles actual NIST source reports. Bounds remain floating-point/absolute-epsilon contracts, not exact predicates or manufacturing certification."
+}

@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "method": "Independent original binary STL decode, edge counter, determinant/area sums, weighted plane intersections and vertical-strip even\u2013odd integration; no application imports.",
+  "cases": [
+    {
+      "model_id": "nist",
+      "report_sha256": "a2a23da0b041cee9d53d2182a6399c248aad224860d7477f8adcfcf67bfb66ab",
+      "triangles": 7392,
+      "exact_segments": 200,
+      "independent_even_odd_area": null,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "6af35124bef1e355113407d4768edd229fca582a48e3d62b2371a3aa59523e60",
+      "triangles": 7392,
+      "exact_segments": 492,
+      "independent_even_odd_area": 9871.852879849348,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "f3a682f36956fc8775fcf76dc593dc22e3aaf363a207104a5347f6103f6847d6",
+      "triangles": 7392,
+      "exact_segments": 1084,
+      "independent_even_odd_area": 9320.563851166233,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "fc7e8c1f080ee62342ab29b113689ea64cc54d776598ca00c8379ae235d577ab",
+      "triangles": 7392,
+      "exact_segments": 1611,
+      "independent_even_odd_area": null,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "f9d421d9a011faa567e069a4d47430eb3191e1d1739371823d2688237350ebd3",
+      "triangles": 7392,
+      "exact_segments": 1330,
+      "independent_even_odd_area": 397.72125044707775,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "e950500312d434e0dbf2b6f941d4140eaa120c0686943ae9357f2238896a9783",
+      "triangles": 7392,
+      "exact_segments": 652,
+      "independent_even_odd_area": null,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "b04d0d7cc35a7e9d4d2c0e656efaa8569f583b5602c74550330eebc4b8b05d06",
+      "triangles": 7392,
+      "exact_segments": 259,
+      "independent_even_odd_area": 1500.430559808719,
+      "max_endpoint_delta": 1.4210854715202004e-14
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "2ad0136ffb5ca5890e3a641b258f45943c7f8fd7485480bb93b7b8c5453c6abe",
+      "triangles": 7392,
+      "exact_segments": 429,
+      "independent_even_odd_area": 2248.253071361165,
+      "max_endpoint_delta": 2.842170943040401e-14
+    },
+    {
+      "model_id": "nist",
+      "report_sha256": "9a06b0609aaca2e851fb781b8df84a3bcc974f7ad93f04ae9aaa2ac3b0b398bf",
+      "triangles": 7392,
+      "exact_segments": 520,
+      "independent_even_odd_area": 1930.8394943596581,
+      "max_endpoint_delta": 2.842170943040401e-14
+    },
+    {
+      "model_id": "reversed",
+      "report_sha256": "57af87a09a554e57fd57a93fa7435413f99bd652d846df2e68af1aaeeac31dd5",
+      "triangles": 7392,
+      "exact_segments": 1084,
+      "independent_even_odd_area": 9320.563851166233,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "reversed",
+      "report_sha256": "0bb21c9fa9fbaf1252413a95de0e083fbb90f8fac1337bcedc5e454743090cb1",
+      "triangles": 7392,
+      "exact_segments": 1084,
+      "independent_even_odd_area": 9320.563851166233,
+      "max_endpoint_delta": 0.0
+    },
+    {
+      "model_id": "opening",
+      "report_sha256": "10a5452c58c036636e11706eb55ad23f0b53acd622147dae8fff9704432ec674",
+      "triangles": 7184,
+      "exact_segments": 230,
+      "independent_even_odd_area": null,
+      "max_endpoint_delta": 3.552713678800501e-15
+    },
+    {
+      "model_id": "duplicate",
+      "report_sha256": "9575b2fe17afb00e1c52e351aa07fa5734d669abbb7621ed8a36636239b502bc",
+      "triangles": 7393,
+      "exact_segments": 1084,
+      "independent_even_odd_area": 9320.563851166233,
+      "max_endpoint_delta": 0.0
+    }
+  ]
+}
