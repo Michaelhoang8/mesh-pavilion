@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scope": "Actual hosted Chromium workflow; not a full accessibility audit",
+  "checks": [
+    "Actual default native result and WebGL initialization",
+    "Reversed-face fixture and native correction",
+    "Coplanar section with area withheld; draft vs accepted state",
+    "Actual attachment download independently reconciled",
+    "Rejected import retains current model",
+    "Saved curated study re-execution and mobile width",
+    "Real legacy worker analysis and winding repair"
+  ],
+  "download_sha256": "9704472793275113183609fc164a5d13bd1aa695f89ae89433d8fd4cdc220abd",
+  "runner": "Linux",
+  "commit": "9b0a82569610381f168e10325a366870de8841f6"
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "recorded_at": "2026-11-29T23:46:19.503328+00:00",
+  "recorded_at": "2026-11-29T23:54:10.341071+00:00",
   "scope": "Exact retained source, documentation and evidence bytes; generated build/runtime/dependencies excluded. Inventory does not hash itself.",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": ".gitattributes",
-      "bytes": 295,
-      "sha256": "182ddecd42a284f74669aa91f097942113ee6e2358b830b2db50e8bd247b3c5c"
+      "bytes": 316,
+      "sha256": "08c55ad48d67a34a4bd41ecfb00d9fa6aea282257e7174a8d0dfd60e9cbef8b4"
     },
     {
       "path": ".github/workflows/test.yml",
@@ -52,6 +52,11 @@
       "path": "docs/ARCHITECTURE.md",
       "bytes": 4538,
       "sha256": "fb8df72a848cbc5bf11a11ede64a5a9884c66b942231dcba7ea7ca86b7c63684"
+    },
+    {
+      "path": "docs/CI.md",
+      "bytes": 2270,
+      "sha256": "6702dd3f948faaf4a927a5e74a79a8a0b9e736559e6eb369474a25b1d069fac5"
     },
     {
       "path": "docs/example.obj",
@@ -234,6 +239,46 @@
       "sha256": "fe88918611928559a51016c0a29a3203696456e97e94c61d2f7c54810144ce1f"
     },
     {
+      "path": "evidence/ci/browser-checks.json",
+      "bytes": 678,
+      "sha256": "b831caa0b1bcdd691929fa5728b2691a0fcd02713c0215a43923b712401fb01c"
+    },
+    {
+      "path": "evidence/ci/linux/independent-reconciliation.json",
+      "bytes": 3784,
+      "sha256": "e6e3885f915b516a820b63206e4ca724bf59dd3aff57f237dd2a094b90c09d93"
+    },
+    {
+      "path": "evidence/ci/linux/local-checks.json",
+      "bytes": 10421,
+      "sha256": "962db15a605290b953e5b9713ea7e7947bdd58ac7b364fa104141e68ef688314"
+    },
+    {
+      "path": "evidence/ci/linux/native-cases.json",
+      "bytes": 1722333,
+      "sha256": "f93a228dfa4c5c9dd7cb0b9c71227fc01d68dfc836d6a54eed1f8b35ef5b2227"
+    },
+    {
+      "path": "evidence/ci/run.json",
+      "bytes": 16952,
+      "sha256": "d55f5abf38fbe9cd6717710cbae312d45ceecfb8eec1bb322bf78be1d6d49f6d"
+    },
+    {
+      "path": "evidence/ci/windows/independent-reconciliation.json",
+      "bytes": 3784,
+      "sha256": "e6e3885f915b516a820b63206e4ca724bf59dd3aff57f237dd2a094b90c09d93"
+    },
+    {
+      "path": "evidence/ci/windows/local-checks.json",
+      "bytes": 10565,
+      "sha256": "7aeec4ec602766e3ce91c3638c3200a01e8c50cc19af5c23999056daee48e62b"
+    },
+    {
+      "path": "evidence/ci/windows/native-cases.json",
+      "bytes": 1722477,
+      "sha256": "12e0262d7c9bff2f3892376b1c8f8a014a38bdb46ea7af7b00ccbdc0debaaf39"
+    },
+    {
       "path": "evidence/independent-reconciliation.json",
       "bytes": 3784,
       "sha256": "e6e3885f915b516a820b63206e4ca724bf59dd3aff57f237dd2a094b90c09d93"
@@ -305,8 +350,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6533,
-      "sha256": "e6d2a483f452ba722c9fa65dd513c53232d7742cbec3b44f5c5d1c4ba67920ce"
+      "bytes": 6618,
+      "sha256": "bb4a48a6d4d6829c25fd19e250db9ad57c0d7aa012c2925c4449f4546f01a4a3"
     },
     {
       "path": "run.py",

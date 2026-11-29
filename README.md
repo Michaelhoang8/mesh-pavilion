@@ -39,7 +39,7 @@ The retained run passes **21 Python checks and 9 original Node tests**. Thirteen
 
 Actual browser downloads also pass [original-model JSON/CSV/SVG reconciliation](evidence/browser-nist-verification.json) and [corrected-model JSON/CSV/OBJ reconciliation](evidence/browser-repaired-verification.json). The corrected OBJ preserves every source coordinate and restores the original NIST winding.
 
-Hosted CI rebuilds the real executable on Linux and Windows and defines a separate Chromium workflow for default boot, correction, ambiguous cuts, actual download verification, import rejection, reload, mobile width and the legacy worker. Local native checks and actual browser captures are distinct from hosted-run status.
+Hosted CI passed on Linux and Windows, along with a separate Chromium workflow for default boot, correction, ambiguous cuts, actual download verification, import rejection, reload, mobile width and the legacy worker. [Retained hosted results](docs/CI.md) identify the exact tested commit and preserve the original result files. The native outputs from both platforms also passed an independent local recheck.
 
 ## Source and job grounding
 

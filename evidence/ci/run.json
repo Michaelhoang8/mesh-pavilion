@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "scope": "Actual successful hosted execution; artifact file bytes copied without modification. Runtime logs remain in the ignored local download.",
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-11-29T23:46:35Z",
+    "databaseId": 46325127602,
+    "headSha": "9b0a82569610381f168e10325a366870de8841f6",
+    "jobs": [
+      {
+        "completedAt": "2026-11-29T23:47:34Z",
+        "conclusion": "success",
+        "databaseId": 141542029879,
+        "name": "browser",
+        "startedAt": "2026-11-29T23:46:38Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:46:40Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:46:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:42Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:46:40Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:46Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-11-29T23:46:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:46Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "startedAt": "2026-11-29T23:46:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:48Z",
+            "conclusion": "success",
+            "name": "Run npm ci --ignore-scripts",
+            "number": 5,
+            "startedAt": "2026-11-29T23:46:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:57Z",
+            "conclusion": "success",
+            "name": "Run python scripts/build_native.py --cxx g++-13",
+            "number": 6,
+            "startedAt": "2026-11-29T23:46:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:59Z",
+            "conclusion": "success",
+            "name": "Run npm run build",
+            "number": 7,
+            "startedAt": "2026-11-29T23:46:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:04Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install playwright==1.58.0",
+            "number": 8,
+            "startedAt": "2026-11-29T23:46:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:24Z",
+            "conclusion": "success",
+            "name": "Run python -m playwright install --with-deps chromium",
+            "number": 9,
+            "startedAt": "2026-11-29T23:47:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:30Z",
+            "conclusion": "success",
+            "name": "Run python scripts/browser_checks.py",
+            "number": 10,
+            "startedAt": "2026-11-29T23:47:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:31Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 11,
+            "startedAt": "2026-11-29T23:47:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:31Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 20,
+            "startedAt": "2026-11-29T23:47:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:32Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 21,
+            "startedAt": "2026-11-29T23:47:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:32Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 22,
+            "startedAt": "2026-11-29T23:47:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:32Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-11-29T23:47:32Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/mesh-pavilion/actions/runs/46325127602/job/141542029879"
+      },
+      {
+        "completedAt": "2026-11-29T23:47:37Z",
+        "conclusion": "success",
+        "databaseId": 141542030063,
+        "name": "verify (windows-2022)",
+        "startedAt": "2026-11-29T23:46:38Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:46:40Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:46:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:47Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:46:40Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:56Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-11-29T23:46:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:56Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "startedAt": "2026-11-29T23:46:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:02Z",
+            "conclusion": "success",
+            "name": "Run npm ci --ignore-scripts",
+            "number": 5,
+            "startedAt": "2026-11-29T23:46:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:02Z",
+            "conclusion": "skipped",
+            "name": "Run python scripts/build_native.py --cxx g++-13",
+            "number": 6,
+            "startedAt": "2026-11-29T23:47:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:22Z",
+            "conclusion": "success",
+            "name": "Run $compiler = python scripts/fetch_windows_toolchain.py",
+            "number": 7,
+            "startedAt": "2026-11-29T23:47:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:33Z",
+            "conclusion": "success",
+            "name": "Run python scripts/validate.py",
+            "number": 8,
+            "startedAt": "2026-11-29T23:47:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:34Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 9,
+            "startedAt": "2026-11-29T23:47:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:34Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 16,
+            "startedAt": "2026-11-29T23:47:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:34Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 17,
+            "startedAt": "2026-11-29T23:47:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:36Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 18,
+            "startedAt": "2026-11-29T23:47:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:36Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-11-29T23:47:36Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/mesh-pavilion/actions/runs/46325127602/job/141542030063"
+      },
+      {
+        "completedAt": "2026-11-29T23:47:12Z",
+        "conclusion": "success",
+        "databaseId": 141542030078,
+        "name": "verify (ubuntu-24.04)",
+        "startedAt": "2026-11-29T23:46:39Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T23:46:42Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T23:46:40Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:46Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-11-29T23:46:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:50Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-11-29T23:46:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:50Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "startedAt": "2026-11-29T23:46:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:46:51Z",
+            "conclusion": "success",
+            "name": "Run npm ci --ignore-scripts",
+            "number": 5,
+            "startedAt": "2026-11-29T23:46:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:00Z",
+            "conclusion": "success",
+            "name": "Run python scripts/build_native.py --cxx g++-13",
+            "number": 6,
+            "startedAt": "2026-11-29T23:46:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:00Z",
+            "conclusion": "skipped",
+            "name": "Run $compiler = python scripts/fetch_windows_toolchain.py",
+            "number": 7,
+            "startedAt": "2026-11-29T23:47:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:09Z",
+            "conclusion": "success",
+            "name": "Run python scripts/validate.py",
+            "number": 8,
+            "startedAt": "2026-11-29T23:47:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:10Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 9,
+            "startedAt": "2026-11-29T23:47:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:10Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 16,
+            "startedAt": "2026-11-29T23:47:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:10Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 17,
+            "startedAt": "2026-11-29T23:47:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:10Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 18,
+            "startedAt": "2026-11-29T23:47:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T23:47:10Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-11-29T23:47:10Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Michaelhoang8/mesh-pavilion/actions/runs/46325127602/job/141542030078"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-11-29T23:47:38Z",
+    "url": "https://github.com/Michaelhoang8/mesh-pavilion/actions/runs/46325127602"
+  },
+  "artifacts": {
+    "total_count": 3,
+    "artifacts": [
+      {
+        "id": 15336135141,
+        "node_id": "MDg6QXJ0aWZhY3QxNTMzNjEzNTE0MQ==",
+        "name": "native-checks-Windows",
+        "size_in_bytes": 339789,
+        "url": "https://api.github.com/repos/Michaelhoang8/mesh-pavilion/actions/artifacts/15336135141",
+        "archive_download_url": "https://api.github.com/repos/Michaelhoang8/mesh-pavilion/actions/artifacts/15336135141/zip",
+        "expired": false,
+        "digest": "sha256:770cd430bc5dc5dabf0d2500f891e04fed16a6d79d82754eca58ef48e399239d",
+        "created_at": "2026-11-29T23:47:34Z",
+        "updated_at": "2026-11-29T23:47:34Z",
+        "expires_at": "2027-02-27T23:46:35Z",
+        "workflow_run": {
+          "id": 46325127602,
+          "repository_id": 1456636059,
+          "head_repository_id": 1456636059,
+          "head_branch": "main",
+          "head_sha": "9b0a82569610381f168e10325a366870de8841f6"
+        }
+      },
+      {
+        "id": 15336030674,
+        "node_id": "MDg6QXJ0aWZhY3QxNTMzNjAzMDY3NA==",
+        "name": "native-checks-Linux",
+        "size_in_bytes": 339838,
+        "url": "https://api.github.com/repos/Michaelhoang8/mesh-pavilion/actions/artifacts/15336030674",
+        "archive_download_url": "https://api.github.com/repos/Michaelhoang8/mesh-pavilion/actions/artifacts/15336030674/zip",
+        "expired": false,
+        "digest": "sha256:bd473925d2064659a764497b88ad981ebc94b3bea57ebb715120f190dfa28160",
+        "created_at": "2026-11-29T23:47:09Z",
+        "updated_at": "2026-11-29T23:47:09Z",
+        "expires_at": "2027-02-27T23:46:35Z",
+        "workflow_run": {
+          "id": 46325127602,
+          "repository_id": 1456636059,
+          "head_repository_id": 1456636059,
+          "head_branch": "main",
+          "head_sha": "9b0a82569610381f168e10325a366870de8841f6"
+        }
+      },
+      {
+        "id": 15335901007,
+        "node_id": "MDg6QXJ0aWZhY3QxNTMzNTkwMTAwNw==",
+        "name": "actual-browser-checks",
+        "size_in_bytes": 1144,
+        "url": "https://api.github.com/repos/Michaelhoang8/mesh-pavilion/actions/artifacts/15335901007",
+        "archive_download_url": "https://api.github.com/repos/Michaelhoang8/mesh-pavilion/actions/artifacts/15335901007/zip",
+        "expired": false,
+        "digest": "sha256:9f98bd9e55143cc91cedf312338208d0c392d48232c9c2b698024485bad3ccab",
+        "created_at": "2026-11-29T23:47:31Z",
+        "updated_at": "2026-11-29T23:47:31Z",
+        "expires_at": "2027-02-27T23:46:35Z",
+        "workflow_run": {
+          "id": 46325127602,
+          "repository_id": 1456636059,
+          "head_repository_id": 1456636059,
+          "head_branch": "main",
+          "head_sha": "9b0a82569610381f168e10325a366870de8841f6"
+        }
+      }
+    ]
+  },
+  "retained_files": [
+    {
+      "file": "evidence/ci/linux/local-checks.json",
+      "bytes": 10421,
+      "sha256": "962db15a605290b953e5b9713ea7e7947bdd58ac7b364fa104141e68ef688314"
+    },
+    {
+      "file": "evidence/ci/linux/native-cases.json",
+      "bytes": 1722333,
+      "sha256": "f93a228dfa4c5c9dd7cb0b9c71227fc01d68dfc836d6a54eed1f8b35ef5b2227"
+    },
+    {
+      "file": "evidence/ci/linux/independent-reconciliation.json",
+      "bytes": 3784,
+      "sha256": "e6e3885f915b516a820b63206e4ca724bf59dd3aff57f237dd2a094b90c09d93"
+    },
+    {
+      "file": "evidence/ci/windows/local-checks.json",
+      "bytes": 10565,
+      "sha256": "7aeec4ec602766e3ce91c3638c3200a01e8c50cc19af5c23999056daee48e62b"
+    },
+    {
+      "file": "evidence/ci/windows/native-cases.json",
+      "bytes": 1722477,
+      "sha256": "12e0262d7c9bff2f3892376b1c8f8a014a38bdb46ea7af7b00ccbdc0debaaf39"
+    },
+    {
+      "file": "evidence/ci/windows/independent-reconciliation.json",
+      "bytes": 3784,
+      "sha256": "e6e3885f915b516a820b63206e4ca724bf59dd3aff57f237dd2a094b90c09d93"
+    },
+    {
+      "file": "evidence/ci/browser-checks.json",
+      "bytes": 678,
+      "sha256": "b831caa0b1bcdd691929fa5728b2691a0fcd02713c0215a43923b712401fb01c"
+    }
+  ]
+}

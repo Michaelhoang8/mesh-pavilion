@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "executed_at": "2026-11-29T23:47:32.953043+00:00",
+  "checks": [
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.20.0\\x64\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "output_sha256": "46818ec49e99cf8ca293e55ae55c8b4ccd3a7584bb5204ed959d07e3685b984d",
+      "output_tail": "\n> mesh-pavilion@2.0.0 build\n> vite build\n\n\u001b[36mvite v7.3.8 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m\u2713\u001b[39m 8 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2m../web-dist/\u001b[22m\u001b[32mindex.html                      \u001b[39m\u001b[1m\u001b[2m  8.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip:   2.42 kB\u001b[22m\n\u001b[2m../web-dist/\u001b[22m\u001b[32massets/redhatmono-B-TxKSad.ttf  \u001b[39m\u001b[1m\u001b[2m 68.36 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2m../web-dist/\u001b[22m\u001b[32massets/outfit-vXxiUg8D.ttf      \u001b[39m\u001b[1m\u001b[2m110.88 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2m../web-dist/\u001b[22m\u001b[35massets/index-CpXLw0T6.css       \u001b[39m\u001b[1m\u001b[2m 12.68 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip:   3.68 kB\u001b[22m\n\u001b[2m../web-dist/\u001b[22m\u001b[36massets/index-B8rl_Azk.js        \u001b[39m\u001b[1m\u001b[33m569.19 kB\u001b[39m\u001b[22m\u001b[2m \u2502 gzip: 143.51 kB\u001b[22m\n\u001b[32m\u2713 built in 1.06s\u001b[39m\n\u001b[33m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n"
+    },
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "exit_code": 0,
+      "output_sha256": "80ab5338651f7fc530d48b46aed059482d886322fc326b23e06e4f27cc564e95",
+      "output_tail": "\u2714 disconnected translated components keep independent topology and volumes (5.6829ms)\n\u2714 closed cube has sphere topology, correct area and signed volume (1.0673ms)\n\u2714 one reversed face is repaired without changing coordinates or unsigned area (0.8048ms)\n\u2714 open cube is a disk with one complete boundary loop (0.3003ms)\n\u2714 torus is genus one while the Mobius band is manifold but nonorientable (6.1195ms)\n\u2714 pinched vertices and overfull edges are diagnosed independently (0.5226ms)\n\u2714 OBJ round trips indices, supports relative references and rejects ambiguous polygon imports (2.8315ms)\n\u2714 all 4096 cube winding assignments yield a valid consistent repair (551.6188ms)\n\u2714 unused vertices, duplicate faces and degenerate geometry remain visible (0.9213ms)\n\u2139 tests 9\n\u2139 suites 0\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 688.4849\n"
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\node\\24.20.0\\x64\\npm.cmd",
+        "run",
+        "check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "2f09d4f6e63508bec47360a64bcdab5ff4a98baae48743c012e622ea20730340",
+      "output_tail": "\n> mesh-pavilion@2.0.0 check\n> node --check core.js && node --check app.js && node --check worker.js && node --check web/app.js && node --check web/scene.js\n\n"
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "a1b1603793d26e422afd8320d7d3a15d960d70026122a9dcb637500adde63cc6",
+      "output_tail": " [29/Nov/2026 23:47:29] \"POST /api/import HTTP/1.1\" 400 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"POST /api/import HTTP/1.1\" 400 -\r\nok\r\ntest_native_budget_failure_is_structured_http_and_next_run_succeeds (test_workbench.WorkbenchTests.test_native_budget_failure_is_structured_http_and_next_run_succeeds) ... 127.0.0.1 - - [29/Nov/2026 23:47:29] \"POST /api/section HTTP/1.1\" 503 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"POST /api/section HTTP/1.1\" 200 -\r\nok\r\ntest_oracle_rejects_attribution_geometry_source_and_hash_mutations (test_workbench.WorkbenchTests.test_oracle_rejects_attribution_geometry_source_and_hash_mutations) ... 127.0.0.1 - - [29/Nov/2026 23:47:29] \"POST /api/section HTTP/1.1\" 200 -\r\nok\r\ntest_real_legacy_route_redirect_worker_and_head (test_workbench.WorkbenchTests.test_real_legacy_route_redirect_worker_and_head) ... 127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /legacy HTTP/1.1\" 308 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /legacy/ HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"HEAD /legacy/ HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /legacy/worker.js HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /.git/config HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /cpp/mesh.cpp HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /assets/../../serve.py HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /sources/nist/publisher.html HTTP/1.1\" 404 -\r\nok\r\ntest_source_download_uses_accepted_verified_bytes_without_disk_reread (test_workbench.WorkbenchTests.test_source_download_uses_accepted_verified_bytes_without_disk_reread) ... 127.0.0.1 - - [29/Nov/2026 23:47:29] \"GET /source/artifact.stl HTTP/1.1\" 200 -\r\nok\r\n\r\n----------------------------------------------------------------------\r\nRan 21 tests in 3.080s\r\n\r\nOK\r\n"
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\python.exe",
+        "scripts/qualify_native.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "8d5c86479bdc6c79286ddddbca2eec95fc17bcf3060caffd294d2d0b23d1903d",
+      "output_tail": "Retained 13 native reports; 1722477 bytes\r\n"
+    },
+    {
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\python.exe",
+        "scripts/verify_reference.py",
+        "evidence/native-cases.json",
+        "--output",
+        "evidence/independent-reconciliation.json"
+      ],
+      "exit_code": 0,
+      "output_sha256": "33d827621c22255eef140f9645318fa842221a239df3abf413a6d42f08e9ea23",
+      "output_tail": "{\"passed\": true, \"cases\": 13, \"segments\": 10059, \"max_endpoint_delta\": 2.842170943040401e-14}\r\n"
+    }
+  ],
+  "native_build": {
+    "schema": 1,
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/mesh-pavilion/mesh-pavilion/.runtime/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin\nConfiguration file: D:/a/mesh-pavilion/mesh-pavilion/.runtime/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-static"
+    ],
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "sources": {
+      "cpp/mesh.cpp": "e27698b3c2e34fc52232a0769f5272d0ce57dcecd15c1c91bc20a3d393b3f98c",
+      "cpp/vendor/json.hpp": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    "binary_sha256": "a8cfc26803ffef57cd4756f8c92a955073f78f622be4b94c50056b1960d9c5d2"
+  },
+  "source_sha256": {
+    "app.js": "aaea2980ad1e315d0d95be3bcd635737a6ba464a364f249f3c024e1eff4a74bb",
+    "core.js": "42bc95705bca846bfde459c809ab54414680d121efa4d4f1f66b4cbd441a034a",
+    "cpp/mesh.cpp": "e27698b3c2e34fc52232a0769f5272d0ce57dcecd15c1c91bc20a3d393b3f98c",
+    "cpp/vendor/json.hpp": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+    "package-lock.json": "674b4794791f0532e7643daeca6b39d3350608c003126b9f5c22c59b8375d3fd",
+    "package.json": "c5d7beb1ddba2292be27d560c9019c6819d5cb4820c60d326f49fe30fe8758eb",
+    "pavilion/__init__.py": "c5b087dfab2a12b03ed92b3944785b85d11e4a5ff89b08066e2839e3d311e98b",
+    "pavilion/engine.py": "6ccd3beb1f0200b51e2392bcd7d54b82d1ccf203bdc804925e588b1a3f67c67b",
+    "pavilion/export.py": "4ae9acd7b6226ba2e3314ca872dd9c17157204d4e0de64f49bbd452d1ba2235f",
+    "pavilion/server.py": "fd32617687ab4dbc46eabf1333f3055d77c4505041e892bdbe7e9cfc1074d491",
+    "pavilion/source.py": "bd03ababce2af7fa7a8c0306fafb3cec8b426a30159a925e724da8c08b9b7cf5",
+    "run.py": "6a9540aad82177067740e8444c39c3aa970841cd9e207310a50b66d03fbde947",
+    "scripts/acquire.py": "a0a57bef8c052299d3e4366522b45659a893215023bb8bf701062bef37a34476",
+    "scripts/browser_checks.py": "2b4d735af8ae403d0d795637cf0b895e29a9b3d8e91aaa645de74f7582ec6f7e",
+    "scripts/build_native.py": "33baf620b61e9a9ad2dd92a52ab5bf0a68bfa68005240430c0f01bf9dfa4a924",
+    "scripts/fetch_windows_toolchain.py": "3dbcdc198b368ce1a989f82bdf43ae3a6bfed8b05cbf0f84633749eb81210de9",
+    "scripts/finalize.py": "6487f5c20a60d521d2900b2dcbd006c6e207336fa82d918fb40642fe46b09788",
+    "scripts/qualify_native.py": "4ab2ad9b5d6ce0ce8434b590294aa8b7fdf9ef40ae2c310296b406d857cca491",
+    "scripts/validate.py": "49e83d29f8b73f1d6ebc2fdd266c98fdae1845539b96e3f7012764b7c894b53e",
+    "scripts/verify_exports.py": "d2ba6900518a398c5d6037831d95095f5a454241583264ce98e737b316e8abcf",
+    "scripts/verify_reference.py": "3f5e94e1b11d8cd85a0191fca19484094bcb0f57a7a71bd0cadb94ace72938ec",
+    "serve.py": "8814c91e52a62bccc3d664a95f32db08a6ed0a7643af25d8188abbd456c672e1",
+    "tests/core.test.js": "cd32c1e9b07d1aaf6c680f85a6735a9f5b1bf8c196e6aa80580e2e5d30e72f2f",
+    "tests/test_native.py": "5332fee0488d6cc281b0d7cd2ad07029f9d859cbeba0ac14486ea5931fc7249b",
+    "tests/test_server.py": "3785ebd02bd68637d4fbb038ffab00cce2b0d16eb50ea0d9961dcd11ceb71311",
+    "tests/test_workbench.py": "ae8d7ca33fe468298ff27fe66d52ada840fbef3ce3a66fc4ef4887e5263d3bdc",
+    "vite.config.js": "51bf798d0cc790fd8337dde8e873012bc14208363535f03d2f70811bef7cea70",
+    "web/app.js": "567a13e57c26569e4b0ad0f5980065059d20aaa6a2950d61ebdc3655b4fefa8a",
+    "web/index.html": "bfa7bcd524d6dbed70bcbe7807045d0b3fee097c903df5300e7165deb0480781",
+    "web/legacy.css": "d99d4203ab26f917a6873322865823a803abb96ee95ebdb05d7bbdd48c295aff",
+    "web/scene.js": "0be1380771111f098eeb5184bfd6ae59d5bffe2b87f1b0b1367593a215440b76",
+    "web/style.css": "c9f9c788f784aa3880459dc694d936f7252b0c1c884af7e13c016108345e77d2",
+    "worker.js": "dd524e712cfd72216edc05200e40fa228bced1d6b6d9155e01a8bfffbb4494b4"
+  }
+}
