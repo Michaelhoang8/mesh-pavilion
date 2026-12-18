@@ -1,6 +1,5 @@
 * text=auto eol=lf
 sources/** -text -whitespace
-docs/job-page.html -text -whitespace
 cpp/vendor/** -text -whitespace
 docs/THREE-LICENSE -text
 evidence/browser-* -text

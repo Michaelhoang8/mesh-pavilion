@@ -14,12 +14,6 @@ The supplied geometry is the only external model. Reversing every 113th triangle
 
 ## Job grounding
 
-[Metafold careers](https://www.metafold3d.com/careers) listed **Intermediate Software Developer — Geometry & Engineering Applications** when its full employer page was verified on 29 November 2026. Hybrid Toronto is preferred; candidates elsewhere in Canada are considered. The page does not display an original posting date. The saved [job record](job-source.json) distinguishes verification date from publication date and retains the original page hash.
-
-This is an **intermediate stretch reference**, requiring several years of professional experience. Relevant duties include compiled-language numerical geometry, coordinate transforms, dependable handling of real engineering data, profiling/debugging, tests and delivery. The project demonstrates those bounded technical responsibilities. It does not implement Metafold's product, GD&T/tolerance analysis, CAE simulation or a commercial CAD kernel. No employer was contacted and no application was submitted.
-
-Autodesk requisition 26WD100579 was considered but not used as a verified-live primary role: indexed official text was available, while the live branded read yielded no text and the official API was throttled. No recency or current-opening claim is based on that cache.
-
 ## Software and fonts
 
 | Asset                 | Pinned identity                                                                        | Terms                                                                  |

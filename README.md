@@ -45,8 +45,6 @@ Hosted CI passed on Linux and Windows, along with a separate Chromium workflow f
 
 [NIST's source page](https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test) explicitly places its files in the public domain. Millimetres are established by the design paper's Figure 7 caption. The three damaged variants are labelled authored test fixtures. [Exact provenance and licences](docs/PROVENANCE.md) include the original archive/model hashes and font/dependency terms.
 
-The rebuild is grounded in Metafold's **Intermediate Software Developer — Geometry & Engineering Applications** role, verified on its [official Canadian careers page](https://www.metafold3d.com/careers) on 29 November 2026. It calls for compiled numerical geometry, coordinate transforms, real-data edge cases, debugging and tests. This is an intermediate stretch reference; the employer page displays no original posting date. [Job record](docs/job-source.json).
-
 ## Actual application views
 
 The gallery records running workflows, not rendered mockups. Source originals and controlled defects are identified in the interface.
@@ -76,4 +74,4 @@ The gallery records running workflows, not rendered mockups. Source originals an
 
 This is a bounded inspection tool, not a production CAD kernel, exact-predicate geometry library, manufacturing certification or NIST-endorsed product. It does not test global 3D triangle self-intersection, measure physical tolerances, infer print quality or authenticate remote users. STL units require an explicit source or user declaration. Floating-point classification near epsilon is sensitive to perturbations. Observed local timings include process startup and are not a claimed performance improvement.
 
-Read the [numerical contract](docs/NUMERICAL_CONTRACT.md), [architecture](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [validation notes](docs/VALIDATION.md), [interview guide](docs/INTERVIEW.md) and [archived original documentation](docs/LEGACY.md).
+Read the [numerical contract](docs/NUMERICAL_CONTRACT.md), [architecture](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [validation notes](docs/VALIDATION.md) and [archived original documentation](docs/LEGACY.md).

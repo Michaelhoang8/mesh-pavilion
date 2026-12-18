@@ -64,21 +64,6 @@
       "sha256": "32a7ca20c27aff1880f99c94686ea4d09927b7a4921783f6aea6c68f99b9257d"
     },
     {
-      "path": "docs/INTERVIEW.md",
-      "bytes": 3886,
-      "sha256": "6fc02a07176073a46408e5f0bf00a0e91b372acb4a0bc9bcb963d27890152c1f"
-    },
-    {
-      "path": "docs/job-page.html",
-      "bytes": 83217,
-      "sha256": "0341219bfdda080c224fd6697ae16f34898788bddb9fcd96ecaa83c81791faac"
-    },
-    {
-      "path": "docs/job-source.json",
-      "bytes": 1518,
-      "sha256": "aa789b6944df812ecaaaaa4ab3cc82c0d376e9ca743015e21aff7170978a6e0d"
-    },
-    {
       "path": "docs/LEGACY.md",
       "bytes": 10291,
       "sha256": "3961967a6c1226ac2bd65c61f6be9767c6ca0ebee07684a78fc244df26b6dd92"
