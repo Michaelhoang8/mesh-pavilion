@@ -1,4 +1,4 @@
-# Source, role and licensing
+# Source and licensing
 
 ## Real source model
 
