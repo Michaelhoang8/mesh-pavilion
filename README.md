@@ -41,7 +41,7 @@ Actual browser downloads also pass [original-model JSON/CSV/SVG reconciliation](
 
 Hosted CI passed on Linux and Windows, along with a separate Chromium workflow for default boot, correction, ambiguous cuts, actual download verification, import rejection, reload, mobile width and the legacy worker. [Retained hosted results](docs/CI.md) identify the exact tested commit and preserve the original result files. The native outputs from both platforms also passed an independent local recheck.
 
-## Source and job grounding
+## Source data
 
 [NIST's source page](https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test) explicitly places its files in the public domain. Millimetres are established by the design paper's Figure 7 caption. The three damaged variants are labelled authored test fixtures. [Exact provenance and licences](docs/PROVENANCE.md) include the original archive/model hashes and font/dependency terms.
 

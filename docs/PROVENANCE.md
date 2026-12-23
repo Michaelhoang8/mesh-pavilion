@@ -12,8 +12,6 @@ The source projects to 3,688 exact coordinate tuples, with bounds `[0,0,0]` to a
 
 The supplied geometry is the only external model. Reversing every 113th triangle, removing triangles entirely at z=0, and duplicating face 0 are deterministic **authored fault fixtures**. Their mutations are labelled in the interface and report. No synthetic geometry is passed off as measured source data.
 
-## Job grounding
-
 ## Software and fonts
 
 | Asset                 | Pinned identity                                                                        | Terms                                                                  |
