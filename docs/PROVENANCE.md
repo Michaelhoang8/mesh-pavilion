@@ -12,6 +12,10 @@ The source projects to 3,688 exact coordinate tuples, with bounds `[0,0,0]` to a
 
 The supplied geometry is the only external model. Reversing every 113th triangle, removing triangles entirely at z=0, and duplicating face 0 are deterministic **authored fault fixtures**. Their mutations are labelled in the interface and report. No synthetic geometry is passed off as measured source data.
 
+## Gauge parts
+
+`gauge/parts` holds two unmodified files from [NIST-PMI-STEP-Files.zip](https://github.com/usnistgov/SFA/tree/master/Release) in NIST's STEP File Analyzer repository, retrieved on 24 December 2026: `nist_stc_08_asme1_ap242-e3.stp` and `nist_stc_09_asme1_ap242-e4.stp`. They are test models from the [MBE PMI Validation and Conformance Testing Project](https://www.nist.gov/el/systems-integration-division-73400/mbe-pmi-validation-and-conformance-testing), a work of the U.S. government. The names "Instrument tray" and "Mounting plate" are ours. NIST states these files are not reference files free of errors, and does not endorse this project. The gauge page uses the Archivo typeface under the [SIL OFL 1.1](../gauge/page/archivo-OFL.txt).
+
 ## Software and fonts
 
 | Asset                 | Pinned identity                                                                        | Terms                                                                  |

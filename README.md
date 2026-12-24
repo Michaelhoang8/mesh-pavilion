@@ -1,10 +1,35 @@
 # Mesh Pavilion
 
-A native C++ mesh inspection workbench using NIST's public-domain additive-manufacturing test artifact. Inspect topology, cut attributed planar sections, correct face winding and export reproducible geometry.
+Tools for checking 3D parts: a workbench that finds and fixes faults in a 3D model, and a gauge that decides whether a drilled part is good enough to use. Both run on real parts published by the U.S. National Institute of Standards and Technology (NIST).
 
 ![NIST model and its computed section](docs/screenshots/overview.jpg)
 
-The 3D model is the primary workspace. Cutting-plane controls sit beside it; the section drawing, source-face inspector and provenance are available in context. The dark interface uses locally bundled Outfit and Red Hat Mono. The original OBJ/JSON topology tool remains at `/legacy/`, with its engine and tests preserved.
+The workbench is written in C++. It inspects how a model is joined up, cuts it with a plane, corrects faces that point the wrong way and exports the result. The 3D model is the primary workspace. Cutting-plane controls sit beside it; the section drawing, source-face inspector and provenance are available in context. The dark interface uses locally bundled Outfit and Red Hat Mono. The original OBJ/JSON topology tool remains at `/legacy/`, with its engine and tests preserved.
+
+## Will the gauge go in?
+
+<p align="center"><img src="docs/screenshots/gauge.webp" alt="A gauge with one pin per hole drops into a good part, then jams on a part with one hole out of place" width="100%"></p>
+
+No hole is ever drilled exactly where the drawing says. In a factory, a steel **gauge** settles whether it is close enough: a plate with one pin for every hole. If all the pins drop in, the part is good.
+
+**Download the repo and open [`gauge/index.html`](gauge/index.html) in a browser.** Nothing to install. Drill a part, watch the gauge drop or jam, and see which hole is to blame.
+
+- **Real parts, real tolerances.** Two parts published by the U.S. National Institute of Standards and Technology. The designer's tolerances (GD&T) are read straight out of their 3D files, 56 of them, and explained in plain words.
+- **Gauges a shop could make.** Three gauges are designed from those tolerances, each with a [3D file and a dimensioned drawing](gauge/gauges). Every gauge is tested as a solid against a perfect part: the two must not overlap anywhere.
+- **What it shows.** On the mounting plate, the same simulated drill makes 41% good parts when it aims for the smallest allowed hole, and 92% when it aims for the largest. A bigger hole leaves the pin more room, and the drawing allows it.
+
+<p align="center"><img src="docs/screenshots/gauge-drawing.png" alt="Workshop drawing of the tray gauge with a table of pin positions and sizes" width="80%"></p>
+
+<details>
+<summary>How it works, and how it is checked</summary>
+
+- [`step21.py`](gauge/step21.py) reads the STEP file format from scratch, and [`tolerances.py`](gauge/tolerances.py) follows each tolerance to the surfaces it controls. Kinds, values and modifiers all match the reading made by OpenCascade, a separate CAD library.
+- A pin is as wide as the smallest allowed hole minus the position tolerance (the "virtual condition"). Pins are then made 5% of the tolerance larger, so an imperfect gauge rejects a good part rather than passing a bad one.
+- [`verdict.py`](gauge/verdict.py) finds the best way to seat a part on loose reference pins. Its answer is compared with a linear program that solves the same problem another way, and with the page's own JavaScript.
+- `python gauge/build.py` rebuilds the gauges, drawings and page data with [OpenCascade](https://pypi.org/project/cadquery-ocp/). `node gauge/bundle.mjs` packs the page. `pytest gauge/tests` runs 22 tests.
+
+**Limits.** The two reference pins on the tray and corner gauges have to expand to fill their holes; the 3D files show them closed. The drill is simulated: each hole misses by a random amount, and holes are taken to be straight and square to the face. The gauge drawings have not been reviewed by a gauge maker.
+</details>
 
 ## What works
 

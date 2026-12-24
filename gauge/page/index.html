@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go or no go</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23262a8c'/%3E%3Cpath d='M4 8h24v5H21v12h-3V13h-4v12h-3V13H4z' fill='%23f2b56b'/%3E%3C/svg%3E">
+<style>/*FONT*/
+:root{--dye:#23278a;--deep:#181b66;--pale:#cdd2ff;--ink:#fff;--scribe:#f2b56b;--go:#5fe0a0;--no:#ff7d72;--line:#ffffff30}
+*{box-sizing:border-box}
+html{background:var(--dye)}
+body{margin:0;color:var(--ink);font:400 17px/1.5 Archivo,Arial,sans-serif;background:radial-gradient(1200px 800px at 32% 38%,#343ab4,#23278a 62%,#1d2077)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--scribe);outline-offset:3px}
+a{color:var(--scribe)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:100vh}
+.view{position:sticky;top:0;height:100vh;min-height:600px}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.top{position:absolute;left:40px;top:30px;right:20px;pointer-events:none}
+h1{font-size:clamp(40px,5vw,76px);font-stretch:118%;font-weight:760;line-height:.95;letter-spacing:-.02em;margin:0;max-width:11ch}
+.pick{position:absolute;left:40px;bottom:30px;display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:#181b6699;border:1.5px solid var(--line);border-radius:3px;padding:8px 14px;text-align:left;line-height:1.2}
+.pick button[aria-pressed=true]{border-color:var(--scribe);background:var(--deep)}
+.pick small{display:block;color:var(--pale);font-size:14px}
+.desk{background:var(--deep);padding:32px 34px 40px;display:flex;flex-direction:column;gap:18px}
+.desk p{margin:0}
+.lead{color:var(--pale)}
+#verdict{font-size:42px;font-stretch:118%;font-weight:760;line-height:1;min-height:1em}
+#why{min-height:3em}
+.go{color:var(--go)}.no{color:var(--no)}
+.act{display:flex;gap:10px}
+.act button{border:0;border-radius:3px;padding:12px 18px;font-weight:700;background:var(--scribe);color:#1b1e6b;flex:1}
+.act button+button{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:#fff;font-weight:500}
+label{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+label output{font-variant-numeric:tabular-nums;font-weight:650}
+input[type=range]{width:100%;accent-color:var(--scribe);height:26px;margin:0}
+#targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px 6px}
+#targets svg{width:100%;height:auto;display:block}
+#targets div{font-size:13px;text-align:center;color:var(--pale);line-height:1.2}
+.key{font-size:15px;color:var(--pale)}
+.below{background:var(--deep);border-top:1.5px solid var(--line);padding:72px max(24px,calc((100vw - 1200px)/2)) 90px}
+h2{font-size:40px;font-stretch:112%;font-weight:740;line-height:1.05;letter-spacing:-.015em;margin:0 0 14px;max-width:22ch}
+.below p{max-width:66ch;margin:0 0 16px}
+.aim{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}
+#yield{width:100%;height:auto;overflow:visible}
+#yield text{fill:var(--pale);font-size:15px}
+.read{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;margin-top:90px}
+#rules{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;border-top:1.5px solid var(--line)}
+#rules button{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px}
+#rules button[aria-pressed=true]{background:#2d32a0}
+#rules span{color:var(--pale);grid-column:1/-1;font-size:16px;line-height:1.4}
+.fcf{display:inline-flex;border:1.6px solid var(--scribe);color:#fff;font-weight:600;line-height:1}
+.fcf i{font-style:normal;padding:6px 9px;border-left:1.6px solid var(--scribe);white-space:nowrap}.fcf i:first-child{border:0}
+.sheet{background:#fff;padding:14px;margin-top:20px}.sheet img{width:100%;display:block}
+@media(max-width:1000px){.stage{display:block;min-height:0}.view{position:relative;height:96vw;min-height:470px}.top{left:20px;top:22px}.pick{left:20px;right:20px;bottom:14px}
+ .desk{padding:26px 20px 34px}.aim,.read{grid-template-columns:1fr;gap:26px}.below{padding:48px 20px 70px}h2{font-size:32px}.pick button{padding:7px 10px;font-size:15px}.pick small{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage">
+  <div class="view"><canvas id="gl" role="img" aria-label="A real machined part with a gauge above it. Drag to turn it."></canvas>
+    <div class="top"><h1>Will the gauge go in?</h1></div>
+    <div class="pick" id="pick" role="group" aria-label="Gauge"></div></div>
+  <div class="desk">
+    <p class="lead">No hole is ever drilled exactly where the drawing says. A gauge settles whether it is close enough: a steel plate with one pin for every hole. If all the pins drop in, the part is good.</p>
+    <div><div id="verdict" role="status"></div><p id="why"></p></div>
+    <div class="act"><button id="one">Drill a part</button><button id="many">Drill 1,000</button></div>
+    <div><label for="spread">How far the drill wanders <output id="spreadv"></output></label><input id="spread" type="range" min="0.02" max="0.3" step="0.01" value="0.12"></div>
+    <div><label for="size">Hole size it aims for <output id="sizev"></output></label><input id="size" type="range" min="0.05" max="0.95" step="0.05" value="0.1"></div>
+    <div id="targets"></div>
+    <p class="key">Each circle is the room one hole has. The solid ring is the drawing's tolerance. The dashed ring is the extra room a larger hole earns.</p>
+  </div>
+</section>
+<section class="below">
+  <div class="aim">
+    <div><h2 id="yh"></h2><p id="yp"></p><p class="key">1,000 simulated parts at each point. The part and its tolerances are real. The drill is simulated.</p></div>
+    <svg id="yield" viewBox="0 0 640 380" role="img" aria-label="Share of parts that pass, by the hole size the drill aims for"></svg>
+  </div>
+  <div class="read">
+    <div><h2>What the drawing asks for</h2><p>The designer's rules travel inside the 3D file. Pick one to light up the surfaces it controls.</p><p id="gd"></p><div class="sheet"><img id="sheet" alt="Workshop drawing of the gauge"></div></div>
+    <ul id="rules"></ul>
+  </div>
+  <p class="key" style="margin-top:60px">Parts: test models by the U.S. National Institute of Standards and Technology, public domain. NIST does not endorse this page.</p>
+</section>
+</main>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

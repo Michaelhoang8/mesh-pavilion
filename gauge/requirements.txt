@@ -1,0 +1,4 @@
+cadquery-ocp==8.0.1.1.0
+numpy>=2,<3
+scipy>=1.14
+pytest>=8

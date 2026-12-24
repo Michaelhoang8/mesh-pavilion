@@ -40,6 +40,23 @@ jobs:
             evidence/native-cases.json
             evidence/independent-reconciliation.json
             .runtime/check-*.log
+  gauge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.20.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci --ignore-scripts
+      - run: sudo apt-get update && sudo apt-get install -y libgl1
+      - run: pip install -r gauge/requirements.txt
+      - run: pytest gauge/tests -q
+      - name: The committed page matches its source
+        run: node gauge/bundle.mjs && git diff --exit-code -- gauge/index.html
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
