@@ -10,3 +10,4 @@ web/fonts/*-OFL.txt whitespace=-blank-at-eol,-blank-at-eof
 *.jpg -text
 *.woff2 -text
 *.pdf -text
+gauge/parts/* -text
