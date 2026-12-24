@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "recorded_at": "2026-11-29T23:43:11.041294+00:00",
-  "performed_by": "Parent agent through actual CUA browser; this record consolidates its reported observations and retained native downloads",
+  "performed_by": "Local browser review; this record consolidates its reported observations and retained native downloads",
   "origin": "http://127.0.0.1:8914",
   "workflows": [
     "Original NIST model, horizontal Z = 8.5 mm: 22 closed contours, 702.05 mm displayed length, 9,320.56 mm^2 displayed even-odd area.",

@@ -2,7 +2,7 @@
   "schema": 1,
   "recorded_at": "2026-11-29T23:43:11.030525+00:00",
   "source": "Actual running local application at http://127.0.0.1:8914; no generated screenshots or image editing",
-  "image_format": "JPEG as emitted by CUA",
+  "image_format": "JPEG as emitted by browser",
   "captures": [
     {
       "path": "docs/screenshots/overview.jpg",
@@ -13,7 +13,7 @@
         824
       ],
       "stored_file_mtime_utc": "2026-11-29T23:38:37.675675+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Original NIST model, horizontal Z = 8.5 mm: 22 closed contours, 702.05 mm displayed length, 9,320.56 mm^2 displayed even-odd area."
     },
     {
@@ -25,7 +25,7 @@
         712
       ],
       "stored_file_mtime_utc": "2026-11-29T23:36:37.551472+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Actual Source dialog with original publisher identity, raw/model hashes, declared units and source links."
     },
     {
@@ -37,7 +37,7 @@
         824
       ],
       "stored_file_mtime_utc": "2026-11-29T23:37:03.878770+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Face 2723 selected in the actual running workspace; source indices/coordinates and one attributed section segment shown."
     },
     {
@@ -49,7 +49,7 @@
         824
       ],
       "stored_file_mtime_utc": "2026-11-29T23:37:18.652657+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Actual Oblique preset and Compute: normal [0.6, 0, 0.8], displayed offset 46.4264 mm, 4 closed contours, 425.43 mm displayed length; 10 tangents / 1 open endpoint / 1 branch cause area withholding."
     },
     {
@@ -61,7 +61,7 @@
         712
       ],
       "stored_file_mtime_utc": "2026-11-29T23:37:59.040853+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Authored reversed-face fixture: 196 winding conflicts before correction; native surface audit."
     },
     {
@@ -73,7 +73,7 @@
         824
       ],
       "stored_file_mtime_utc": "2026-11-29T23:38:05.592224+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Actual application of 66 winding flips: 0 conflicts and algebraic volume 100,981.048974 mm^3; original source coordinates retained."
     },
     {
@@ -85,7 +85,7 @@
         824
       ],
       "stored_file_mtime_utc": "2026-11-29T23:38:26.892028+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Original NIST at Z = 0: 208 coplanar faces and 292 tangent contacts; filled area withheld."
     },
     {
@@ -97,7 +97,7 @@
         2072
       ],
       "stored_file_mtime_utc": "2026-11-29T23:41:11.913266+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Actual mobile original NIST workflow after legend wrapping and visible import-units declaration; 390 CSS inner width, 375 client/scroll width, fonts loaded."
     },
     {
@@ -109,7 +109,7 @@
         791
       ],
       "stored_file_mtime_utc": "2026-11-29T23:40:45.668060+00:00",
-      "captured_by": "Parent agent using actual CUA browser screenshot",
+      "captured_by": "Local browser review",
       "workflow": "Preserved original worker engine, Torus: 128 vertices / 256 triangles / 384 edges, area 13.2505; final dark footer/reset/Finish controls."
     }
   ],

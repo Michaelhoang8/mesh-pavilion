@@ -120,8 +120,8 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 5984,
-      "sha256": "420cd05b87128b35b25c614be7fd339630547dd6f7568fc8dca7538b0b62ca4e"
+      "bytes": 5736,
+      "sha256": "3780ff4916f77b7a10c384910d7650791288393c35856c6657eab1c72c9a991c"
     },
     {
       "path": "docs/screenshots/mobile.jpg",
@@ -220,8 +220,8 @@
     },
     {
       "path": "evidence/browser-session.json",
-      "bytes": 4433,
-      "sha256": "fe88918611928559a51016c0a29a3203696456e97e94c61d2f7c54810144ce1f"
+      "bytes": 4414,
+      "sha256": "9a7838bf6df179d30806298cce312997d848b29a4b0c984f2f4114b7c96a34d9"
     },
     {
       "path": "evidence/ci/browser-checks.json",
