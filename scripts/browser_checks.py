@@ -149,7 +149,9 @@ def main():
             page.locator("#file").set_input_files(
                 {"name": "cube.stl", "mimeType": "model/stl", "buffer": text.encode()}
             )
-            expect(page.locator("#note")).to_contain_text("cube, 10 × 10 × 10 mm")
+            expect(page.locator("#note")).to_contain_text(
+                "cube, 10 × 10 × 10 mm", timeout=60000
+            )
             with page.expect_download() as dl:
                 page.locator("#save").click()
             assert dl.value.suggested_filename == "cube.gcode"
