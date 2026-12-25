@@ -36,9 +36,9 @@ jobs:
           name: native-checks-${{ runner.os }}
           include-hidden-files: true
           path: |
-            evidence/local-checks.json
-            evidence/native-cases.json
-            evidence/independent-reconciliation.json
+            .runtime/checks.json
+            .runtime/native-cases.json
+            .runtime/recount.json
             .runtime/check-*.log
   gauge:
     runs-on: ubuntu-24.04
@@ -57,6 +57,16 @@ jobs:
       - run: pytest gauge/tests -q
       - name: The committed page matches its source
         run: node gauge/bundle.mjs && git diff --exit-code -- gauge/index.html
+  against-prusaslicer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.20.0'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends prusa-slicer
+      - run: python3 print/against.py
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -80,5 +90,5 @@ jobs:
           name: actual-browser-checks
           include-hidden-files: true
           path: |
-            evidence/browser-checks.json
+            .runtime/browser-checks.json
             .runtime/browser-server.log

@@ -10,7 +10,7 @@ export class MeshScene {
       alpha: false,
     });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    this.renderer.setClearColor(0x14151a);
+    this.renderer.setClearColor(0xeceeff);
     this.renderer.localClippingEnabled = true;
     this.renderer.outputColorSpace = T.SRGBColorSpace;
     this.scene = new T.Scene();
@@ -19,11 +19,11 @@ export class MeshScene {
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = false;
     this.controls.addEventListener("change", () => this.render());
-    this.scene.add(new T.AmbientLight(0xd6d9f2, 1.2));
+    this.scene.add(new T.AmbientLight(0xffffff, 1.5));
     for (const [color, intensity, position] of [
-      [0xe2d8f5, 3, [80, -90, 180]],
-      [0x88b8cc, 1.7, [-90, 70, 110]],
-      [0xd6b378, 1.2, [60, 120, 45]],
+      [0xffffff, 2.6, [80, -90, 180]],
+      [0xffd9b0, 1, [-90, 70, 110]],
+      [0xd8d0ff, 1, [60, 120, 45]],
     ]) {
       const light = new T.DirectionalLight(color, intensity);
       light.position.set(...position);
@@ -96,10 +96,24 @@ export class MeshScene {
     geometry.boundingBox.getCenter(this.center);
     const size = geometry.boundingBox.getSize(new T.Vector3());
     this.radius = Math.max(size.length() * 0.55, 1);
+    // Rainbow thread, like the print page: pink at the bottom, yellow at the top.
+    const [low, middle, high] = [0xff2e88, 0xff7a1a, 0xffd428].map(
+        (c) => new T.Color(c),
+      ),
+      { min, max } = geometry.boundingBox,
+      colours = [],
+      tint = new T.Color();
+    for (let i = 2; i < positions.length; i += 3) {
+      const t = (positions[i] - min.z) / (max.z - min.z || 1);
+      if (t < 0.5) tint.lerpColors(low, middle, t * 2);
+      else tint.lerpColors(middle, high, t * 2 - 1);
+      colours.push(tint.r, tint.g, tint.b);
+    }
+    geometry.setAttribute("color", new T.Float32BufferAttribute(colours, 3));
     const material = new T.MeshStandardMaterial({
-      color: 0xa7a4c0,
-      metalness: 0.38,
-      roughness: 0.58,
+      vertexColors: true,
+      metalness: 0,
+      roughness: 0.75,
       side: T.DoubleSide,
       flatShading: true,
     });
@@ -108,7 +122,7 @@ export class MeshScene {
     this.wire = new T.LineSegments(
       new T.WireframeGeometry(geometry),
       new T.LineBasicMaterial({
-        color: 0x48465d,
+        color: 0x231a4c,
         transparent: true,
         opacity: 0.55,
       }),
@@ -117,13 +131,13 @@ export class MeshScene {
     this.edges = new T.LineSegments(
       new T.EdgesGeometry(geometry, 32),
       new T.LineBasicMaterial({
-        color: 0x292a35,
+        color: 0x231a4c,
         transparent: true,
         opacity: 0.55,
       }),
     );
     this.group.add(this.edges);
-    const grid = new T.GridHelper(this.radius * 3, 24, 0x45414c, 0x2a2b34);
+    const grid = new T.GridHelper(this.radius * 3, 24, 0xaab2f5, 0xc3c9ff);
     grid.rotation.x = Math.PI / 2;
     grid.position.set(
       this.center.x,
@@ -141,9 +155,9 @@ export class MeshScene {
     this.planeMesh = new T.Mesh(
       planeGeometry,
       new T.MeshBasicMaterial({
-        color: 0xd8b87c,
+        color: 0x6a4be0,
         transparent: true,
-        opacity: 0.085,
+        opacity: 0.16,
         side: T.DoubleSide,
         depthWrite: false,
       }),
@@ -157,7 +171,7 @@ export class MeshScene {
     this.planeOutline = new T.LineSegments(
       new T.EdgesGeometry(planeGeometry),
       new T.LineBasicMaterial({
-        color: 0xb79863,
+        color: 0x6a4be0,
         transparent: true,
         opacity: 0.45,
       }),
@@ -175,14 +189,14 @@ export class MeshScene {
     );
     this.sectionLines = new T.LineSegments(
       lines,
-      new T.LineBasicMaterial({ color: 0xffd28a, depthTest: false }),
+      new T.LineBasicMaterial({ color: 0x231a4c, depthTest: false }),
     );
     this.sectionLines.renderOrder = 10;
     this.group.add(this.sectionLines);
     this.selection = new T.Mesh(
       new T.BufferGeometry(),
       new T.MeshBasicMaterial({
-        color: 0x83cadc,
+        color: 0x19d3bd,
         side: T.DoubleSide,
         transparent: true,
         opacity: 0.85,
@@ -244,7 +258,7 @@ export class MeshScene {
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
     const ratio = width / height,
-      half = this.radius * 0.8;
+      half = this.radius * 0.58;
     this.camera.left = -half * ratio;
     this.camera.right = half * ratio;
     this.camera.top = half;

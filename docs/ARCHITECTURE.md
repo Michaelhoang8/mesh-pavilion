@@ -2,7 +2,7 @@
 
 `NIST source bytes / uploaded binary STL → exact coordinate index → native C++ audit + section → immutable result → WebGL + SVG inspection / exports`
 
-The Python standard-library HTTP service owns the importer, bounded native child processes and session state. The C++17 executable owns geometry. Three.js renders the full mesh and attributed section; the SVG drawing uses native plane coordinates. Outfit and Red Hat Mono are bundled locally. There are no cloud services, API keys or runtime requests to external model hosts.
+The Python standard-library HTTP service owns the importer, bounded native child processes and session state. The C++17 executable owns geometry. Three.js renders the full mesh and attributed section; the SVG drawing uses native plane coordinates. The fonts are bundled locally. There are no cloud services, API keys or runtime requests to external model hosts.
 
 ## Source and executable ownership
 
@@ -26,8 +26,6 @@ Reports are content-addressed from model identity, numerical parameters, native 
 
 The browser uses a monotonic request epoch and an AbortController. Model changes clear the prior geometry/results before another model is shown. Stale completions cannot replace the current model. Controls distinguish changed parameters from the last computed result. A validated curated study is saved locally and **re-executed** on reload; an old saved result is not treated as newly computed.
 
-## Legacy boundary
+## The slicer
 
-The original `core.js`, `worker.js` and its nine tests remain in place. `/legacy/` serves that topology/OBJ/JSON application with a dark presentation override; its numerical code is unchanged. The original `python run.py` static server and original HTTP test still work independently. `serve.py` is the new entry point and additionally tests the actual legacy route, worker asset, redirect and HEAD response.
-
-The old worker uses explicit OBJ/JSON vertex indices. The new binary STL importer reconstructs an index from equal coordinate tuples because STL has no index; these are deliberately different input contracts.
+`print/slice.js` does everything on the print page, in the browser, and nothing goes to the server. Each layer is a grid of exact distances to the part's edge. Walls are the lines where that distance is half a line, one and a half lines and so on, and solid or sparse filling is hatching wherever the distance is more than all the walls. That way odd shapes and thin bits need no special cases. `clock()` times the moves with the speeding up and slowing down a real printer does.

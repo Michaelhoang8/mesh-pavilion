@@ -12,7 +12,7 @@ const escape = (s) =>
   );
 const format = (n, digits = 2) =>
   n == null
-    ? "Withheld"
+    ? "Can’t say"
     : Number(n).toLocaleString("en-CA", { maximumFractionDigits: digits });
 const exact = (n) => String(n);
 let catalog = [],
@@ -28,9 +28,9 @@ try {
   scene = new MeshScene($("mesh-canvas"), inspectFace);
 } catch (error) {
   showError(
-    "3D rendering is unavailable: " +
+    "The 3D view won’t start here (" +
       error.message +
-      ". Native analysis and the section drawing remain available.",
+      "). You can still cut it and see the shape below.",
   );
 }
 
@@ -51,12 +51,12 @@ function activate(loading) {
     $("repair").disabled =
       !report.result.audit.repairable ||
       (!corrected && !report.result.audit.flip_faces.length);
-  $("compute").textContent = loading ? "Computing…" : "Compute section";
+  $("compute").textContent = loading ? "Cutting" : "Cut it";
 }
 async function api(path, options = {}) {
   const response = await fetch(path, options);
   const body = await response.json();
-  if (!response.ok) throw Error(body.error || "Request failed");
+  if (!response.ok) throw Error(body.error || "That didn’t work. Try again.");
   return body;
 }
 function parameters() {
@@ -70,7 +70,9 @@ function parameters() {
 function validateControls() {
   for (const id of ["nx", "ny", "nz", "offset"]) {
     if (!$(id).value.trim() || !$(id).checkValidity())
-      throw Error("Enter valid finite plane coordinates.");
+      throw Error(
+        "Those numbers don’t work. Try something between -1 and 1 for the angle.",
+      );
   }
   const p = parameters();
   if (
@@ -78,14 +80,13 @@ function validateControls() {
     Math.hypot(...p.normal) < 1e-12 ||
     !Number.isFinite(p.offset)
   )
-    throw Error("Use a nonzero normal and finite offset.");
+    throw Error("At least one of X, Y and Z has to be more than nothing.");
   return p;
 }
 function changed() {
   dirty = true;
-  $("pending").textContent = "Not computed";
-  $("compute-note").textContent =
-    "Controls changed. Drawing shows the last accepted result.";
+  $("pending").textContent = "Not cut yet.";
+  $("compute-note").textContent = "You’re still looking at the last one.";
   updateRange();
 }
 function updateRange() {
@@ -121,7 +122,7 @@ function refreshCatalog() {
   select.innerHTML = catalog
     .map(
       (x) =>
-        `<option value="${escape(x.id)}">${escape(x.metadata.title)}${x.metadata.kind.includes("fixture") ? " · test fixture" : ""}</option>`,
+        `<option value="${escape(x.id)}">${escape(x.metadata.title)}${x.metadata.kind === "broken on purpose" ? ", broken on purpose" : ""}</option>`,
     )
     .join("");
   if (model) select.value = model.id;
@@ -142,23 +143,19 @@ async function selectModel(id, restore) {
     corrected = false;
     scene?.disposeGroup();
     scene?.render();
-    $("exports").innerHTML = "<span>Compute a section first.</span>";
+    $("exports").innerHTML = "";
     $("section-svg").innerHTML = "";
     $("section-metrics").innerHTML = "";
     $("audit-summary").innerHTML = "";
     $("section-warning").textContent = "";
-    $("report-id").textContent = "";
-    $("section-caption").textContent = "Waiting for native result";
+    $("section-caption").textContent = "";
     $("face-inspector").hidden = true;
     $("model-title").textContent = model.metadata.title;
-    $("kind").textContent = model.metadata.kind.toUpperCase();
     $("model-meta").textContent =
-      `${format(model.triangles, 0)} triangles · ${format(model.vertices, 0)} exact vertices`;
+      `is made of ${format(model.triangles, 0)} triangles. Drag it to turn it, and press on a face to see its numbers.`;
     document
       .querySelectorAll(".unit-label")
       .forEach((x) => (x.textContent = model.metadata.units));
-    $("mesh-count").textContent =
-      `${format(model.triangles, 0)} triangles · ${model.metadata.units}`;
     $("face-number").max = model.triangles - 1;
     refreshCatalog();
     if (restore) {
@@ -209,9 +206,9 @@ async function compute(resetCamera = false) {
     if (token !== epoch || model.id !== id) return;
     report = next;
     dirty = false;
-    $("pending").textContent = "Computed";
+    $("pending").textContent = "Done.";
     $("compute-note").textContent =
-      `Native result · ${format(next.observed_native_ms, 1)} ms including process startup`;
+      `Took ${format(next.observed_native_ms, 0)} ms.`;
     renderReport();
     scene?.setModel(model, report, resetCamera);
     $("face-inspector").hidden = true;
@@ -234,10 +231,10 @@ function renderReport() {
     s = report.result.section,
     unit = model.metadata.units;
   const rows = [
-    ["Boundary edges", a.boundary_edges.length],
-    ["Nonmanifold edges", a.nonmanifold_edges.length],
-    ["Winding conflicts", a.winding_edges.length],
-    ["Degenerate faces", a.degenerate_faces.length],
+    ["Edges with nothing next to them", a.boundary_edges.length],
+    ["Edges shared by too many faces", a.nonmanifold_edges.length],
+    ["Edges where one face is inside out", a.winding_edges.length],
+    ["Faces with no size", a.degenerate_faces.length],
   ];
   $("audit-summary").innerHTML = rows
     .map(
@@ -246,56 +243,53 @@ function renderReport() {
     )
     .join("");
   $("repair").textContent = corrected
-    ? "Revert winding correction"
-    : "Apply winding correction";
+    ? "Put them back how they were"
+    : "Turn the faces the right way";
   $("repair-note").textContent = corrected
-    ? `${report.result.applied_flips.length} face windings changed; no coordinates changed.`
+    ? `${report.result.applied_flips.length} faces turned round. No corners moved.`
     : report.result.audit.flip_faces.length
-      ? `${report.result.audit.flip_faces.length} proposed flips. Source file remains unchanged.`
-      : "Source file remains unchanged.";
+      ? `${report.result.audit.flip_faces.length} faces are inside out. A printer can’t tell which side is solid.`
+      : "All the faces point the right way.";
   $("section-caption").textContent =
     `n [${s.normal.map((x) => format(x, 3)).join(", ")}] · d ${format(s.offset, 4)} ${unit}`;
   $("section-metrics").innerHTML = [
-    ["Closed contours", format(s.loops.length, 0)],
-    ["Total length", `${format(s.length)} ${unit}`],
+    ["loops", format(s.loops.length, 0)],
+    ["round the edges", `${format(s.length)} ${unit}`],
     [
-      "Even–odd area",
+      "of solid",
       s.even_odd_area == null
-        ? "Withheld"
+        ? "Can’t say"
         : `${format(s.even_odd_area)} ${unit}²`,
     ],
   ]
-    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+    .map(([k, v]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`)
     .join("");
   const issues = [];
   if (s.coplanar_faces.length)
-    issues.push(`${s.coplanar_faces.length} coplanar faces`);
+    issues.push(`${s.coplanar_faces.length} faces lie flat along the cut`);
   if (s.tangent_faces.length)
-    issues.push(`${s.tangent_faces.length} tangent contacts`);
-  if (s.open_nodes.length) issues.push(`${s.open_nodes.length} open endpoints`);
+    issues.push(`${s.tangent_faces.length} faces only just touch it`);
+  if (s.open_nodes.length) issues.push(`${s.open_nodes.length} loose ends`);
   if (s.branch_nodes.length)
-    issues.push(`${s.branch_nodes.length} branch nodes`);
+    issues.push(`${s.branch_nodes.length} places where it splits`);
   if (s.zero_length_segments.length)
-    issues.push(
-      `${s.zero_length_segments.length} segments no longer than epsilon`,
-    );
+    issues.push(`${s.zero_length_segments.length} lines too short to matter`);
   if (s.intersections)
-    issues.push(`${s.intersections} intersecting segment pairs`);
+    issues.push(`${s.intersections} places where it crosses itself`);
   if (s.intersection_check_capped)
-    issues.push("intersection check budget reached");
-  if (s.nesting_check_capped) issues.push("contour nesting budget reached");
+    issues.push("too much to check for crossings");
+  if (s.nesting_check_capped) issues.push("too many loops inside loops");
   $("section-warning").textContent = issues.length
-    ? issues.join("; ") + ". Filled area withheld."
-    : "Closed contours; even–odd fill. Not a solid-validity or manufacturing check.";
-  $("report-id").textContent = "Report " + report.report_sha256.slice(0, 20);
+    ? "There’s no saying how much is solid here: " + issues.join(", ") + "."
+    : "Every loop closes, so it’s clear what’s solid and what’s a hole.";
   drawSection(s);
   $("exports").innerHTML =
-    '<span class="secondary">Last computed result</span>' +
+    "<span>Save it:</span>" +
     [
-      ["json", "Study JSON"],
-      ["csv", "Section endpoints CSV"],
-      ["svg", "Section SVG"],
-      ["obj", "Effective mesh OBJ"],
+      ["json", "everything (JSON)"],
+      ["csv", "the points (CSV)"],
+      ["svg", "the drawing (SVG)"],
+      ["obj", "the model (OBJ)"],
     ]
       .map(
         ([ext, label]) =>
@@ -309,7 +303,7 @@ function drawSection(s) {
   if (!points.length) {
     svg.setAttribute("viewBox", "0 0 100 100");
     svg.innerHTML =
-      '<text x="50" y="50" fill="#aaa6b7" text-anchor="middle" font-size="5">No intersection</text>';
+      '<text x="50" y="50" fill="#231a4c" text-anchor="middle" font-size="5">Missed it</text>';
     return;
   }
   const x = points.map((p) => p[0]),
@@ -330,7 +324,7 @@ function drawSection(s) {
     s.segments
       .map(
         (seg, i) =>
-          `<path class="segment-hit" d="${path(seg)}" data-segment="${i}"><title>Segment ${i}; source faces ${seg.source_faces.join(", ")}</title></path>`,
+          `<path class="segment-hit" d="${path(seg)}" data-segment="${i}"><title>From face ${seg.source_faces.join(" and ")}</title></path>`,
       )
       .join("");
 }
@@ -352,32 +346,34 @@ function inspectFace(index) {
       0,
     );
   $("face-details").innerHTML =
-    `<h2>Face ${index}</h2><p><strong>${flipped ? "Corrected winding" : "Source winding"}</strong> · ${segments} attributed section segment${segments === 1 ? "" : "s"}</p><p>Source vertex indices</p><code>[${face.join(", ")}]</code><p>Source coordinates (${escape(model.metadata.units)})</p>${face.map((i) => `<code>${i}: [${model.mesh.vertices[i].map(exact).join(", ")}]</code>`).join("")}<p class="secondary">Zero-based face order matches the imported triangle order. The original source bytes remain unchanged.</p>`;
+    `<h2>Face ${index}</h2><p>${flipped ? "It was inside out, and it’s been turned round." : "It’s as it came."} ${segments ? "The cut goes through it." : "The cut misses it."}</p><p>Its corners${model.metadata.units === "mm" ? ", in millimetres" : ""}</p>${face.map((i) => `<code>${i}: ${model.mesh.vertices[i].map(exact).join(", ")}</code>`).join("")}`;
   $("face-inspector").hidden = false;
 }
 function sourceDialog() {
   const m = model.metadata;
   $("source-details").innerHTML =
-    `<p class="eyebrow">${escape(m.kind)}</p><h3>${escape(m.title)}</h3><dl><dt>Raw source SHA-256</dt><dd><code>${escape(m.source_sha256)}</code></dd><dt>Indexed mesh SHA-256</dt><dd><code>${escape(model.mesh_sha256)}</code></dd><dt>Units</dt><dd>${escape(m.units)}${m.kind === "publisher" ? "; design paper Figure 7. STL itself has no units." : "; inherited source or explicit import declaration."}</dd><dt>Triangles</dt><dd>${format(model.triangles, 0)}</dd><dt>Exact vertices</dt><dd>${format(model.vertices, 0)}</dd></dl><p>${escape(m.interpretation.projection)}</p>${m.mutation ? `<p class="note">Authored fault fixture: ${escape(m.mutation)}. This is not a publisher defect.</p>` : ""}<p>${escape(m.licence)}</p>${m.source_url ? '<div class="links"><a href="' + escape(m.source_url) + '" target="_blank" rel="noreferrer">NIST source page</a><a href="/source/drawing.pdf" target="_blank">Engineering drawing</a><a href="/source/artifact.stl" download>Original STL</a><a href="/source/manifest.json" target="_blank">Acquisition manifest</a></div>' : ""}<p class="secondary">Native calculations inspect a tessellated model. They do not measure a manufactured part, infer printing accuracy, or certify a solid.</p>`;
+    `<h2>${escape(m.title)}</h2>${m.source_url ? "<p>A test piece from NIST, the US measurement lab, made to find out what 3D printers can’t do. Anyone can use it.</p>" : "<p>You opened this one. It stays on your computer and goes when you close the program.</p>"}${m.mutation ? `<p><b>This copy is broken on purpose:</b> ${escape(m.mutation)}. NIST’s own is fine.</p>` : ""}<dl><dt>Sizes are in</dt><dd>${m.units === "mm" ? "millimetres" : "who knows"}</dd><dt>Triangles</dt><dd>${format(model.triangles, 0)}</dd><dt>Corners</dt><dd>${format(model.vertices, 0)}</dd><dt>File’s fingerprint</dt><dd><code>${escape(m.source_sha256)}</code></dd></dl>${m.source_url ? '<div class="links"><a href="' + escape(m.source_url) + '" target="_blank" rel="noreferrer">NIST’s page</a><a href="/source/drawing.pdf" target="_blank">The drawing</a><a href="/source/artifact.stl" download>The original file</a></div>' : ""}`;
   $("source-dialog").showModal();
 }
 function auditDialog() {
   if (!report) return;
   const a = report.result.effective_audit;
+  const faces = [
+    ...new Set([
+      ...a.duplicate_faces,
+      ...a.degenerate_faces,
+      ...report.result.audit.flip_faces,
+    ]),
+  ];
   $("audit-details").innerHTML =
-    `<p>Exact indexed topology · ${report.parameters.repair ? "winding correction applied" : "source winding"}</p><dl><dt>Surface area</dt><dd>${format(a.area, 6)} ${escape(model.metadata.units)}²</dd><dt>Unused vertices</dt><dd>${a.unused_vertices}</dd><dt>Duplicate faces</dt><dd>${a.duplicate_faces.length}</dd><dt>Nonmanifold vertices</dt><dd>${a.nonmanifold_vertices.length}</dd></dl><h3>Connected surface components</h3><table><thead><tr><th>Faces</th><th>Euler</th><th>Closed</th><th>Signed volume</th></tr></thead><tbody>${a.components.map((c) => `<tr><td>${c.faces}</td><td>${c.euler}</td><td>${c.closed ? "Yes" : "No"}</td><td>${c.signed_volume == null ? "Withheld" : format(c.signed_volume, 6)}</td></tr>`).join("")}</tbody></table><p class="secondary">Volume is an algebraic diagnostic, withheld for open, inconsistent or nonmanifold components. No global triangle self-intersection test is performed.</p><h3>Inspect a diagnosed face</h3>${
-      [
-        ...new Set([
-          ...a.duplicate_faces,
-          ...a.degenerate_faces,
-          ...report.result.audit.flip_faces,
-        ]),
-      ]
-        .slice(0, 24)
-        .map((i) => `<button data-highlight="${i}">Face ${i}</button>`)
-        .join("") ||
-      '<p class="secondary">No flagged faces in these categories.</p>'
-    }<h3>Winding correction</h3><p>Minimum flips per edge-connected orientable manifold component. Ties retain the seed face. This does not choose an outward direction, fill holes or weld vertices.</p><p class="secondary">Source identity ${model.mesh_sha256}</p>`;
+    `<h2>What’s wrong with it</h2><p>${report.parameters.repair ? "This is after turning the faces round." : "This is how it came."}</p><dl><dt>Skin</dt><dd>${format(a.area, 1)} ${escape(model.metadata.units)}²</dd><dt>Corners nobody uses</dt><dd>${a.unused_vertices}</dd><dt>Faces that are there twice</dt><dd>${a.duplicate_faces.length}</dd><dt>Corners where it only just touches itself</dt><dd>${a.nonmanifold_vertices.length}</dd></dl><h3>Separate pieces</h3><table><thead><tr><th>Faces</th><th>Any gaps?</th><th>How much is inside</th></tr></thead><tbody>${a.components.map((c) => `<tr><td>${format(c.faces, 0)}</td><td>${c.closed ? "No" : "Yes"}</td><td>${c.signed_volume == null ? "Can’t say" : `${format(c.signed_volume, 0)} ${escape(model.metadata.units)}³`}</td></tr>`).join("")}</tbody></table>${
+      faces.length
+        ? `<h3>Have a look at one</h3>${faces
+            .slice(0, 24)
+            .map((i) => `<button data-highlight="${i}">Face ${i}</button>`)
+            .join(" ")}`
+        : ""
+    }<p>Turning faces round makes neighbours agree, changing as few as it can. It doesn’t fill gaps or move corners.</p>`;
   $("audit-dialog").showModal();
 }
 
@@ -444,7 +440,7 @@ $("audit-details").addEventListener("click", (e) => {
 $("inspect-face").addEventListener("click", () => {
   const value = Number($("face-number").value);
   if (!$("face-number").value || !$("face-number").checkValidity())
-    showError("Enter an existing integer face index.");
+    showError(`Faces go from 0 to ${model.triangles - 1}.`);
   else inspectFace(value);
 });
 $("close-face").addEventListener("click", () => {
@@ -469,9 +465,7 @@ $("file").addEventListener("change", async () => {
   showError("");
   try {
     if (file.size > 1000084)
-      throw Error(
-        "Binary STL is limited to 20,000 triangles / 1,000,084 bytes.",
-      );
+      throw Error("That’s too big. It can take up to 20,000 triangles.");
     const result = await api("/api/import", {
       method: "POST",
       headers: {
@@ -521,9 +515,8 @@ async function start() {
     await selectModel(saved?.id || "nist", saved?.params);
   } catch (error) {
     showError(error.message);
-    $("pending").textContent = "Unavailable";
-    $("compute-note").textContent =
-      "Initialization failed. Check the native build and reload.";
+    $("pending").textContent = "Not working.";
+    $("compute-note").textContent = "Is it built? See Run it in the README.";
   }
 }
 start();

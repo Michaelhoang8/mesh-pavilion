@@ -22,9 +22,9 @@ def main():
         [
             sys.executable,
             "scripts/verify_reference.py",
-            "evidence/native-cases.json",
+            ".runtime/native-cases.json",
             "--output",
-            "evidence/independent-reconciliation.json",
+            ".runtime/recount.json",
         ],
     ]
     results = []
@@ -44,7 +44,7 @@ def main():
         if run.returncode:
             raise RuntimeError(output.decode("utf-8", errors="replace")[-8000:])
     paths = []
-    for directory in ("pavilion", "cpp", "web", "scripts", "tests"):
+    for directory in ("pavilion", "cpp", "web", "print", "scripts", "tests"):
         paths.extend(
             p
             for p in (ROOT / directory).rglob("*")
@@ -55,10 +55,6 @@ def main():
         ROOT / x
         for x in (
             "serve.py",
-            "run.py",
-            "core.js",
-            "app.js",
-            "worker.js",
             "package.json",
             "package-lock.json",
             "vite.config.js",
@@ -78,7 +74,7 @@ def main():
             for p in sorted(paths)
         },
     }
-    (ROOT / "evidence/local-checks.json").write_text(
+    (ROOT / ".runtime/checks.json").write_text(
         json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 

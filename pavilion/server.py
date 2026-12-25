@@ -23,6 +23,13 @@ from .source import (
 )
 
 
+PAGES = {"/print": "print/index.html", "/gauge": "gauge/index.html"}
+POLICY = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+    "connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+)
+
+
 class Service:
     def __init__(self):
         self.engine = Engine()
@@ -131,16 +138,13 @@ class Handler(BaseHTTPRequestHandler):
             f"localhost:{self.server.server_port}",
         )
 
-    def send(self, status, body, content_type="application/json", filename=None):
+    def send(self, status, body, content_type="application/json", filename=None, policy=POLICY):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header(
-            "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
-        )
+        self.send_header("Content-Security-Policy", policy)
         if filename:
             self.send_header(
                 "Content-Disposition", f'attachment; filename="{filename}"'
@@ -192,11 +196,6 @@ class Handler(BaseHTTPRequestHandler):
                     }[extension]
                     body = fn(report)
                 self.send(200, body, mime, "mesh-pavilion-" + name)
-            elif path == "/legacy":
-                self.send_response(308)
-                self.send_header("Location", "/legacy/")
-                self.send_header("Content-Length", "0")
-                self.end_headers()
             else:
                 self.static(path)
         except KeyError:
@@ -220,23 +219,17 @@ class Handler(BaseHTTPRequestHandler):
                 200, body, mime, "nist-artifact.stl" if name == "artifact.stl" else None
             )
             return
-        legacy = {
-            "/legacy/": "index.html",
-            **{
-                f"/legacy/{name}": name
-                for name in ("core.js", "worker.js", "app.js", "style.css")
-            },
-        }
-        fixed = {
-            "/legacy/theme.css": "web/legacy.css",
-        }
-        if path in legacy:
-            file = ROOT / legacy[path]
-        elif path in fixed:
-            file = ROOT / fixed[path]
-        elif path.startswith("/fonts/") and re.fullmatch(r"/fonts/[a-z0-9.-]+", path):
-            file = ROOT / "web" / path.lstrip("/")
-        elif path == "/":
+        if path in PAGES:
+            # One closed file each: everything is inside, and it can't fetch anything.
+            self.send(
+                200,
+                (ROOT / PAGES[path]).read_bytes(),
+                "text/html; charset=utf-8",
+                policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; "
+                "img-src data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            )
+            return
+        if path == "/":
             file = ROOT / "web-dist/index.html"
         elif re.fullmatch(r"/assets/[A-Za-z0-9_.-]+", path):
             file = ROOT / "web-dist" / path.lstrip("/")
@@ -247,10 +240,6 @@ class Handler(BaseHTTPRequestHandler):
             self.fail(404, "Asset unavailable; run npm run build")
             return
         body = file.read_bytes()
-        if path == "/legacy/":
-            body = body.replace(
-                b"</head>", b'<link rel="stylesheet" href="/legacy/theme.css"></head>'
-            )
         mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         self.send(
             200, body, mime, "nist-artifact.stl" if path.endswith(".stl") else None

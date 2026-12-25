@@ -87,7 +87,7 @@ def presets(snapshot=None):
     raw, mesh, interpretation, manifest, _ = snapshot or verified_source()
     source_hash = digest(raw)
     source = {
-        "title": "NIST AM test artifact",
+        "title": "NIST test part",
         "kind": "publisher",
         "units": "mm",
         "source_sha256": source_hash,
@@ -97,9 +97,9 @@ def presets(snapshot=None):
     }
     result = {"nist": {"mesh": mesh, "metadata": source, "raw": raw}}
     for slug, title, mutation in [
-        ("reversed", "Reversed faces", "reverse every 113th face"),
-        ("opening", "Missing surface patch", "remove faces with all vertices at z=0"),
-        ("duplicate", "Duplicate triangle", "append source face 0"),
+        ("reversed", "Some faces inside out", "every 113th face was turned inside out"),
+        ("opening", "No bottom", "everything at the very bottom was taken away"),
+        ("duplicate", "One face twice", "face 0 is in there twice"),
     ]:
         changed = json.loads(canonical(mesh))
         if slug == "reversed":
@@ -118,7 +118,7 @@ def presets(snapshot=None):
             "metadata": {
                 **source,
                 "title": title,
-                "kind": "authored fault fixture",
+                "kind": "broken on purpose",
                 "mutation": mutation,
             },
         }

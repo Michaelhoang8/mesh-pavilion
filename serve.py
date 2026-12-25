@@ -1,4 +1,4 @@
-"""Serve the native workbench plus unchanged original topology engine at /legacy/."""
+"""Open the pages on this computer."""
 
 import argparse
 from pavilion.server import Server

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One long line</title>
+<style>
+@font-face{font-family:Lines;src:url(data:font/woff2;base64,@@LINES@@);font-weight:400}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:400}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@BOLD@@);font-weight:700}
+:root{--ink:#231a4c;--plate:#dfe2ff;--deep:#c3c9ff;--pink:#ff2e88;--orange:#ff7a1a;--yellow:#ffd21f;--teal:#0f9f8e;--violet:#6a4be0;--side:max(20px,calc(50vw - 660px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plate);color:var(--ink);font:400 18px/1.55 Text,sans-serif}
+h1,h2{font-family:Lines,Text,sans-serif;font-weight:400;line-height:1;margin:0;background:linear-gradient(0deg,var(--pink) 12%,var(--orange) 55%,#f2b200 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin-left:-.03em;font-size:clamp(70px,15.5vw,236px)}
+h2{font-size:clamp(56px,8vw,112px)}
+p{margin:0 0 .85em;max-width:62ch}
+b{font-weight:700}
+button,select,input,.file{font:700 17px/1.2 Text;color:inherit}
+button,.file{border:0;border-radius:12px;background:#fff;padding:14px 20px;cursor:pointer;transition:background .15s;display:inline-block;text-align:center}
+button:hover:not(:disabled),.file:hover{background:#f0efff}
+button:disabled{opacity:.45;cursor:default}
+.main{background:var(--ink);color:#fff}.main:hover:not(:disabled){background:#3b2d78}
+:focus-visible,.file:focus-within{outline:4px solid var(--violet);outline-offset:3px}
+input[type=range]{accent-color:var(--pink);width:100%;height:32px;margin:0}
+input[type=checkbox]{accent-color:var(--pink);width:20px;height:20px;vertical-align:-3px;margin-right:8px}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{padding:34px var(--side) 0}
+header p{font-size:21px;max-width:56ch;margin:12px 0 0}
+.bench{display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px 44px;padding:22px var(--side) 60px;align-items:start}
+.set{display:grid;gap:18px}
+.set label:not(.file){font-weight:700;display:block}
+.set output{float:right}
+.set .check{font-weight:400!important}
+.stage{position:relative}
+canvas{display:block;width:100%}
+#view{height:600px;touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:8px 40px;justify-content:start;margin-top:18px}
+.facts b{display:block;white-space:nowrap;font-size:34px;line-height:1.15}
+.note{font-weight:700;min-height:1.5em;margin:14px 0 0}
+section{padding:76px var(--side)}
+.white{background:#fff}.deep{background:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px 60px;align-items:center;margin-top:26px}
+#inside{aspect-ratio:1;max-height:640px;touch-action:pan-y}
+.key{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.key li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.key i{width:22px;height:22px;border-radius:6px}
+.key .bar{grid-column:2/-1;height:12px;border-radius:6px;background:var(--plate);overflow:hidden}
+.key .bar span{display:block;height:100%}
+svg{width:100%;height:auto;display:block}svg text{font:700 17px Text;fill:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.pick button{background:var(--plate)}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+details{margin-top:22px;max-width:74ch}summary{font-weight:700;font-size:20px;cursor:pointer}details p{margin-top:.85em}
+@media(max-width:940px){.bench,.two{grid-template-columns:minmax(0,1fr)}.stage{order:-1}#view{height:400px}.facts{gap:8px 24px}.facts b{font-size:23px}section{padding-block:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>One long line</h1>
+<p>That’s all a 3D printer draws, one thin line of melted plastic, over and over until there’s a part. This works out where the line goes and how long it’ll take.</p>
+</header>
+<div class="bench">
+<div class="set">
+<label>Layer thickness <output id="heighto"></output><input id="height" type="range" min="0.1" max="0.3" step="0.05" value="0.2"></label>
+<label>How full inside <output id="fillo"></output><input id="fill" type="range" min="0" max="100" step="5" value="20"></label>
+<label>Walls <output id="wallso"></output><input id="walls" type="range" min="1" max="4" value="2"></label>
+<label class="check"><input id="prop" type="checkbox" checked>Prop up anything with nothing under it</label>
+<label class="check"><input id="show" type="checkbox">Colour each kind of line</label>
+<label class="file"><input id="file" class="hidden" type="file" accept=".stl">Open your own .stl</label>
+<button id="save" disabled>Save the printer file</button>
+</div>
+<div class="stage">
+<canvas id="view" role="img" aria-label=""></canvas>
+<div class="scrub"><button id="play" class="main" disabled>Print it</button><input id="when" type="range" min="0" max="1000" value="1000" aria-label="How far through the print" disabled><b id="clock"></b></div>
+<div class="facts" id="facts"></div>
+<p class="note" id="note" role="status"></p>
+</div>
+</div>
+<section class="white">
+<h2>Look inside</h2>
+<div class="two"><div><canvas id="inside" role="img" aria-label=""></canvas><label style="font-weight:700;display:block;margin-top:14px">Layer <output id="layero"></output><input id="layer" type="range" min="1" max="85" value="30" disabled></label></div>
+<div><p>Every layer is drawn like this. Walls first, then whatever goes inside them. It’s only solid near the top and the bottom, and the rest is a grid, because nobody sees it and it saves hours.</p><ul class="key" id="key"></ul></div></div>
+</section>
+<section class="deep">
+<h2>Thick or thin?</h2>
+<div class="two"><svg id="steps" viewBox="0 0 640 380" role="img"></svg><div><div class="pick" id="pick" role="group" aria-label="Layer thickness"></div><p id="thick"></p></div></div>
+</section>
+<section>
+<h2>Where this gets used</h2>
+<p>Every 3D printer needs this step before it can do anything. A factory’s cutting machines work the same way: something turns a drawing into moves, and the moves decide how long it takes and what it costs. That’s where the price comes from when a shop quotes you for a part.</p>
+<details><summary>Good to know</summary>
+<p>The part is a test piece from NIST, the US measurement lab. It’s full of small awkward shapes on purpose, to find out what a printer can’t do.</p>
+<p id="versus"></p>
+<p>The saved file is for an ordinary printer with a 0.4 mm nozzle and PLA, on a bed at least 220 mm across. It hasn’t been run on a real one, so look at it in your printer’s own software first.</p>
+<p>Anything thinner than about half a millimetre is narrower than the line, so it’s left out. The props are simple upright strips. They work, but a proper slicer’s snap off more cleanly.</p>
+<p>Your own files stay on your computer.</p>
+<p>Fonts: Zen Tokyo Zoo and Onest, OFL.</p>
+</details>
+</section>
+<script>
+const AGAINST = @@AGAINST@@;
+const PART = '@@PART@@';
+@@CODE@@
+</script>
+</body>
+</html>

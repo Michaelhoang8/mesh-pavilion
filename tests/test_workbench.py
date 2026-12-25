@@ -77,14 +77,14 @@ class WorkbenchTests(unittest.TestCase):
                     sum(x.startswith(b"f ") for x in body.splitlines()), 7392
                 )
 
-    def test_real_legacy_route_redirect_worker_and_head(self):
-        self.assertEqual(self.request("GET", "/legacy")[0], 308)
-        status, headers, body = self.request("GET", "/legacy/")
-        self.assertEqual(status, 200)
-        self.assertIn(b"/legacy/theme.css", body)
-        hs, hh, hb = self.request("HEAD", "/legacy/")
-        self.assertEqual((hs, hh["Content-Length"], hb), (200, str(len(body)), b""))
-        self.assertEqual(self.request("GET", "/legacy/worker.js")[0], 200)
+    def test_closed_pages_and_nothing_else(self):
+        for path, title in (("/print", b"One long line"), ("/gauge", b"<title>")):
+            status, headers, body = self.request("GET", path)
+            self.assertEqual(status, 200)
+            self.assertIn(title, body)
+            self.assertTrue(headers["Content-Security-Policy"].startswith("default-src 'none'"))
+            hs, hh, hb = self.request("HEAD", path)
+            self.assertEqual((hs, hh["Content-Length"], hb), (200, str(len(body)), b""))
         for path in (
             "/.git/config",
             "/cpp/mesh.cpp",

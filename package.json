@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check core.js && node --check app.js && node --check worker.js && node --check web/app.js && node --check web/scene.js",
+    "check": "node --check web/app.js && node --check web/scene.js",
     "build": "vite build",
-    "format": "prettier --write web scripts/*.mjs tests/*.mjs *.json *.md docs/*.md"
+    "format": "prettier --write web tests/*.js *.json"
   },
   "dependencies": {
     "three": "0.187.0"

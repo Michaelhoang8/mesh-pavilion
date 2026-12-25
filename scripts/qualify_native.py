@@ -29,7 +29,7 @@ def main():
         )
         for key, n, d, repair in cases
     ]
-    target = ROOT / "evidence/native-cases.json"
+    target = ROOT / ".runtime/native-cases.json"
     target.write_text(
         json.dumps(
             {

@@ -2,12 +2,10 @@
 sources/** -text -whitespace
 cpp/vendor/** -text -whitespace
 docs/THREE-LICENSE -text
-evidence/browser-* -text
-evidence/ci/** -text
-web/fonts/** -text
-web/fonts/*-OFL.txt whitespace=-blank-at-eol,-blank-at-eof
 *.png -text
 *.jpg -text
 *.woff2 -text
 *.pdf -text
 gauge/parts/* -text
+*OFL.txt -text -whitespace
+*.webp -text

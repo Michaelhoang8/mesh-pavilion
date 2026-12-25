@@ -1,0 +1,9 @@
+[
+{"height": 0.1, "fill": 0.2, "ours": {"seconds": 16656, "grams": 39.92}, "prusa": {"seconds": 15712, "grams": 43.24}, "clock": 15885},
+{"height": 0.15, "fill": 0.2, "ours": {"seconds": 12503, "grams": 43.63}, "prusa": {"seconds": 11934, "grams": 46.88}, "clock": 12072},
+{"height": 0.2, "fill": 0.2, "ours": {"seconds": 10420, "grams": 47.05}, "prusa": {"seconds": 10025, "grams": 50.11}, "clock": 10150},
+{"height": 0.25, "fill": 0.2, "ours": {"seconds": 9134, "grams": 50.45}, "prusa": {"seconds": 8828, "grams": 52.67}, "clock": 8931},
+{"height": 0.3, "fill": 0.2, "ours": {"seconds": 8368, "grams": 53.8}, "prusa": {"seconds": 8125, "grams": 55.65}, "clock": 8219},
+{"height": 0.2, "fill": 0.1, "ours": {"seconds": 8784, "grams": 37.33}, "prusa": {"seconds": 8644, "grams": 40.55}, "clock": 8734},
+{"height": 0.2, "fill": 0.4, "ours": {"seconds": 13051, "grams": 66.41}, "prusa": {"seconds": 12777, "grams": 69.25}, "clock": 12958}
+]
